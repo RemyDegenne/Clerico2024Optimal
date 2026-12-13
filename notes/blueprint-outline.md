@@ -90,6 +90,20 @@ Written 2026-12-13, on LMLExplore `fa6a0a4`.
   applies to Proposition 6, whose appendix proof only sketches the Lagrangian step: the loosely
   constrained null is a constraint null with the inequality constraints `±Φ` and `-Ψ i`.
 
+- **E, F, as proved.** `Cle2024/DualEClass.lean` proves the optimality once, for a loosely constrained
+  hypothesis on any measurable space: when every combination of `Φ` and the `Ψ i` that is nonnegative
+  vanishes (`NoArbitrage`), the bets of [LRR26, Theorem 6.5] for the constraints `±Φ` and `-Ψ i` form a
+  minimal complete class. Theorem 1, Proposition 5 and Lemma 17 are the case without slack constraints,
+  and Proposition 6 is the general one; none of them uses the topology of `𝓧` beyond the measurability
+  of the constraints. Their frozen statements keep `ProperSpace`, `CompactSpace` or the countability of
+  `S`, so these theorems carry `@[nolint unusedArguments]` and switch off the syntax linter for unused
+  hypotheses, with a comment. Proposition 4 is also a case of
+  `IsProperConstraint.isOptimalEClass_dualEClass`. Corollary 2 uses the compactness of the bets
+  projected on the span of the values of `Φ`, and Lemma 16 the one-sided polar of `Φ(S)`, with neither
+  linear independence on a finite set nor Lemma 13.
+  `Cle2024/Restriction.lean` has the restriction of a hypothesis to a set, for Lemma 18, and for
+  Lemmas 11 and 12.
+
 ## Dependencies
 
 A and B start in parallel. C needs A and B; D needs B and C; E needs B, C and D on the paper's

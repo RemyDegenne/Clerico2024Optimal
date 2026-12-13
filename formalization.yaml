@@ -57,7 +57,10 @@ status:
     (ForLMLExplore/EValues/Examples/NoMinimalCompleteClass.lean).
     Phase 2, area B (2026-12-13): properly constrained hypotheses (Lemmas 4-9, 14, 15) proved, with the
     library prerequisites R11-R13 of PAPER_ROADMAP.md.
-  sorry_count: 13
+    Phase 2, areas E and F (2026-12-13): Theorem 1, Propositions 5 and 6, Lemmas 16-18 and
+    Corollary 2 proved, from the complete class theorem of Larsson, Ramdas and Ruf in LMLExplore
+    (Cle2024/DualEClass.lean).
+  sorry_count: 6
   sorry_in_definitions: 0
 
 automation:
@@ -165,9 +168,9 @@ alignment:
     - source: "thm:dual-opt — Theorem 1"
       lean: "Clerico2024Optimal.theorem_1"
       module: "Clerico2024Optimal.Cle2024.Theorem1"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
-      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space. Assumes a proper constraint, which every constraint of a properly constrained hypothesis is (Lemma 4)."
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space. Assumes a proper constraint, which every constraint of a properly constrained hypothesis is (Lemma 4). The proof does not use that the space is proper."
     - source: "lem:dual-maximal — Lemma 9"
       lean: "Clerico2024Optimal.lemma_9"
       module: "Clerico2024Optimal.Cle2024.Lemma9"
@@ -219,36 +222,36 @@ alignment:
     - source: "lem:min-compact — Lemma 16"
       lean: "Clerico2024Optimal.lemma_16"
       module: "Clerico2024Optimal.Cle2024.Lemma16"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
-      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space. The proof does not use that the hypothesis is properly constrained."
     - source: "cor:seq-compact — Corollary 2"
       lean: "Clerico2024Optimal.corollary_2"
       module: "Clerico2024Optimal.Cle2024.Corollary2"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
-      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space. The proof does not use that the space is proper."
     - source: "lem:countable-dom — Lemma 17"
       lean: "Clerico2024Optimal.lemma_17"
       module: "Clerico2024Optimal.Cle2024.Lemma17"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
-      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space. The proof uses neither that the space is proper nor that the set is countable."
     - source: "prp:compact-dual-opt — Proposition 5"
       lean: "Clerico2024Optimal.proposition_5"
       module: "Clerico2024Optimal.Cle2024.Proposition5"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
-      note: "A compact metric space."
+      note: "A compact metric space. The proof does not use compactness."
     - source: "lem:restrict-supports — Lemma 18"
       lean: "Clerico2024Optimal.lemma_18"
       module: "Clerico2024Optimal.Cle2024.Lemma18"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
-      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space. The proof does not use that the space is proper."
     - source: "prp:loosely — Proposition 6"
       lean: "Clerico2024Optimal.proposition_6"
       module: "Clerico2024Optimal.Cle2024.Proposition6"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
-      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space. Slack constraints indexed by a finite type."
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space. Slack constraints indexed by a finite type. The proof does not use that the space is proper. The proof in the paper has a gap, see E2 in notes/paper-errata.md."

@@ -4,6 +4,7 @@ public import Clerico2024Optimal.Cle2024.Constraint
 public import Clerico2024Optimal.Cle2024.Corollary1
 public import Clerico2024Optimal.Cle2024.Corollary2
 public import Clerico2024Optimal.Cle2024.Defs
+public import Clerico2024Optimal.Cle2024.DualEClass
 public import Clerico2024Optimal.Cle2024.Lemma1
 public import Clerico2024Optimal.Cle2024.Lemma10
 public import Clerico2024Optimal.Cle2024.Lemma11
@@ -28,7 +29,9 @@ public import Clerico2024Optimal.Cle2024.Proposition3
 public import Clerico2024Optimal.Cle2024.Proposition4
 public import Clerico2024Optimal.Cle2024.Proposition5
 public import Clerico2024Optimal.Cle2024.Proposition6
+public import Clerico2024Optimal.Cle2024.Restriction
 public import Clerico2024Optimal.Cle2024.Theorem1
+public import Clerico2024Optimal.ForLMLExplore.Analysis.Convex.InteriorConvexHull
 public import Clerico2024Optimal.ForLMLExplore.Analysis.Convex.Polar
 public import Clerico2024Optimal.ForLMLExplore.EValues.ConstraintNull.CountableMixture
 public import Clerico2024Optimal.ForLMLExplore.EValues.Examples.NoMinimalCompleteClass

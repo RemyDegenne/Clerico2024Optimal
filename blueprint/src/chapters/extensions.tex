@@ -4,6 +4,31 @@
 Area F. Section 9 and Appendix C of \cite{Cle24}.
 
 \begin{lemma}
+\label{lem:restrict-constraint}
+\lean{Clerico2024Optimal.exists_mem_restrictHyp_map_eq, Clerico2024Optimal.restrictHyp_meanNull, Clerico2024Optimal.IsConstraint.restrictHyp}
+\leanok
+The restriction to a set $S$ of the null of a mean of $\Phi$ is the null of a mean of $\Phi|_S$. If a measurable set $S$ carries a member of $\mathcal H$, then $\Phi|_S$ is a constraint for $\mathcal H_S$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Change of variables for the inclusion $S \to \mathcal X$; a member carried by $S$ is the image of its restriction to $S$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:charged-points}
+\lean{Clerico2024Optimal.IsConstraint.isClosed_effectiveDomain, Clerico2024Optimal.IsConstraint.measure_compl_effectiveDomain, Clerico2024Optimal.IsConstraint.iUnion_support_eq_effectiveDomain, Clerico2024Optimal.IsConstraint.effectiveDomain_restrictHyp_effectiveDomain}
+\leanok
+The set of the points charged by a finitely constrained hypothesis is closed, carries every member, and is the union of the supports of the members. The restriction of the hypothesis to this set charges every point of it.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:restrict-constraint}
+\leanok
+The set of the charged points is the preimage by $\Phi$ of an affine subspace, hence closed, and it carries every member (LMLExplore), so it contains the supports. A charged point is in the support of the member that charges it.
+\end{proof}
+
+\begin{lemma}
 \label{lem:restrict-supports}
 \lean{Clerico2024Optimal.lemma_18}
 \leanok
@@ -11,8 +36,9 @@ A finitely constrained hypothesis is properly constrained on the union of the su
 \end{lemma}
 
 \begin{proof}
-\uses{lem:full-support, lem:compatible}
-The union is the preimage of the face of the convex hull containing $0$ in its relative interior.
+\uses{lem:charged-points, lem:restrict-constraint, lem:charged}
+\leanok
+By Lemma~\ref{lem:charged-points}, the union of the supports is the set of the charged points, and the restriction charges each of them. It has a constraint by Lemma~\ref{lem:restrict-constraint}, and Lemma~\ref{lem:charged} concludes.
 \end{proof}
 
 \begin{proposition}
@@ -23,7 +49,7 @@ The optimal e-class of a properly loosely constrained hypothesis is the set of t
 \end{proposition}
 
 \begin{proof}
-\uses{thm:dual-opt}
-Maximality through the equality-constrained sub-hypothesis; domination by the complete class of \cite{LRR26} for the inequality constraints, every point being charged \cite[Appendix C]{Cle24}.
+\uses{lem:no-arbitrage, prp:loose-no-arbitrage}
+\leanok
+Proposition~\ref{prp:loose-no-arbitrage}. The paper proves the maximality through the equality-constrained sub-hypothesis, and sketches the domination \cite[Appendix C]{Cle24}.
 \end{proof}
-

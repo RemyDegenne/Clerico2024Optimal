@@ -29,6 +29,18 @@ In finite dimension, a point $x$ that is not interior to a nonempty convex set $
 Separation from the interior of $C$ when it is not empty. Otherwise $C$ lies in a hyperplane $f = c$, and $f$ or $-f$ is the functional.
 \end{proof}
 
+\begin{lemma}
+\label{lem:interior-hull}
+\lean{exists_finset_subset_interior_convexHull, exists_finset_mem_interior_convexHull}
+\leanok
+In finite dimension, a compact set contained in the interior of the convex hull of a set $A$ is contained in the interior of the convex hull of finitely many points of $A$. In particular, a point interior to $\operatorname{conv} A$ is interior to the convex hull of finitely many points of $A$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+There is a polytope between the convex hull of the compact set and $\operatorname{conv} A$, which contains the first in its interior (Mathlib). Each of its finitely many vertices is in the convex hull of finitely many points of $A$.
+\end{proof}
+
 \section{One-sided polars}
 
 \begin{definition}

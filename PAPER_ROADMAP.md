@@ -24,8 +24,9 @@ Paper: RemyDegenne/Clerico2024Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps 
 | R16 | Majorising and optimal e-classes of finite e-variables, the testing game, finite and countable spaces (§§2–3) | paper | | proved | `Cle2024/Defs.lean`, `Cle2024/Proposition1.lean`, `Cle2024/Lemma1.lean`, `Cle2024/Corollary1.lean`, `Cle2024/Lemma2.lean`, `Cle2024/Lemma3.lean`, `Cle2024/Proposition2.lean` |
 | R17 | Proper and minimal constraints, and the dual e-class (§§4–5) | paper | | proved | `Cle2024/Constraint.lean`, `Cle2024/Lemma4.lean`, `Cle2024/Lemma5.lean`, `Cle2024/Lemma6.lean`, `Cle2024/Lemma7.lean`, `Cle2024/Lemma8.lean`, `Cle2024/Lemma9.lean`, `Cle2024/Lemma14.lean`, `Cle2024/Lemma15.lean` |
 | R18 | Finite spaces, compatible and matching sets, and the span of a constraint (§§6–7) | paper | | todo | `Cle2024/Lemma10.lean`, `Cle2024/Proposition4.lean`, `Cle2024/Lemma11.lean`, `Cle2024/Lemma12.lean`, `Cle2024/Lemma13.lean`, `Cle2024/Proposition3.lean` |
-| R19 | Compact parameter sets and optimality of the dual e-class (§8) | paper | | todo | `Cle2024/Lemma16.lean`, `Cle2024/Corollary2.lean`, `Cle2024/Lemma17.lean`, `Cle2024/Proposition5.lean`, `Cle2024/Theorem1.lean` |
-| R20 | Union of the supports, and loosely constrained hypotheses (§9) | paper | | todo | `Cle2024/Lemma18.lean`, `Cle2024/Proposition6.lean` |
+| R19 | Compact parameter sets and optimality of the dual e-class (§8) | paper | | proved | `Cle2024/DualEClass.lean`, `Cle2024/Lemma16.lean`, `Cle2024/Corollary2.lean`, `Cle2024/Lemma17.lean`, `Cle2024/Proposition5.lean`, `Cle2024/Theorem1.lean` |
+| R20 | Union of the supports, and loosely constrained hypotheses (§9) | paper | | proved | `Cle2024/Restriction.lean`, `Cle2024/Lemma18.lean`, `Cle2024/Proposition6.lean` |
+| R21 | A compact set interior to a convex hull is interior to the convex hull of finitely many of the points (Steinitz) | staged | S6 | proved | `ForLMLExplore/Analysis/Convex/InteriorConvexHull.lean` |
 
 ## Notes
 
@@ -78,6 +79,11 @@ Paper: RemyDegenne/Clerico2024Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps 
   environments are in `examples.tex`, not `library.tex`.
 - R14: the blueprint has no environment for it yet. The round that proves it
   adds it to `library.tex`, and updates the `\uses` and the proofs of the results that it shortens.
+- R19, R20: `NoArbitrage.isOptimalEClass_looseDualEClass` is the common source of Theorem 1 and of
+  Proposition 6, from R7, on any measurable space. Corollary 2 comes from the compactness of the bets in
+  LMLExplore (`isCompact_meanBets_inter_direction`).
+- R21: the qualitative form, with no bound on the number of points. Lemma 16 uses it for a point. The
+  proof is short, from Mathlib's `Convex.exists_subset_interior_convexHull_finset_of_isCompact`.
 
 ## Proposed targets
 
@@ -157,3 +163,18 @@ minimal complete class. So the reference measure cannot be dropped from [LRR26, 
 this null charges every point.
 
 References: [LRR26, Example 6.4]; [Cle24, Proposition 2], for a larger null with the same e-variables.
+
+### S6. Steinitz's theorem on interior points of convex hulls
+
+Suggested home: `Analysis/Convex/`, next to Carathéodory's theorem. Let `E` be a real normed space of
+finite dimension `d` and `s ⊆ E`.
+
+- A compact set contained in the interior of the convex hull of `s` is contained in the interior of the
+  convex hull of finitely many points of `s`.
+- Steinitz's theorem: a point interior to the convex hull of `s` is interior to the convex hull of at
+  most `2 * d` points of `s`, and the bound is attained by the `± e_i` of a basis.
+- The relative form: a point of the relative interior of the convex hull of `s` is in the relative
+  interior of the convex hull of finitely many points of `s` with the same affine span.
+
+References: E. Steinitz, *Bedingt konvergente Reihen und konvexe Systeme*, J. reine angew. Math. 143
+(1913). Used by [Cle24, Lemma 16].
