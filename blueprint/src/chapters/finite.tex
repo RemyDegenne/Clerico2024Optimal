@@ -1,7 +1,20 @@
 \chapter{Finite sample spaces}
 \label{chap:finite}
 
-Area C. Section 6 of \cite{Cle24}.
+Area C. Section 6 of \cite{Cle24}. The span of a constraint is described on any sample space, from the complete class theorem of \cite{LRR26}, and optimality is a case of the general result, so no proof of this chapter uses that the space is finite.
+
+\begin{lemma}
+\label{lem:span-mean-zero}
+\lean{Clerico2024Optimal.IsProperConstraint.mem_constraintSpan_iff}
+\leanok
+On any topological space whose open sets are measurable, the span of a proper constraint for $\mathcal H$ is the set of the measurable functions with mean $0$ under every member of $\mathcal H$.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:mean-zero, lem:mean-effective-domain}
+\leanok
+Every point is charged, so Lemma~\ref{lem:mean-zero} describes the functions of mean $0$ at every point.
+\end{proof}
 
 \begin{lemma}
 \label{lem:finite-span}
@@ -11,8 +24,9 @@ On a finite space, the span of a constraint is the orthogonal of the hypothesis 
 \end{lemma}
 
 \begin{proof}
-\uses{lem:full-support, lem:mean-hull}
-A fully supported member is in the relative interior of the simplex; finite-dimensional orthogonality.
+\uses{lem:span-mean-zero}
+\leanok
+Lemma~\ref{lem:span-mean-zero}, every function on a finite space being measurable. The paper uses a fully supported member, which is in the relative interior of the simplex, and orthogonality in finite dimension.
 \end{proof}
 
 \begin{proposition}
@@ -23,7 +37,7 @@ On a finite space, the dual e-class is optimal \cite[Proposition 4]{Cle24}.
 \end{proposition}
 
 \begin{proof}
-\uses{lem:finite-opt, lem:max-opt, lem:dual-maximal, lem:finite-span, lem:charged}
-Vertices of the polytope $\mathcal H$; a maximal e-variable has mean $1$ under every member, so it lies in $1 + \operatorname{Span}\Phi$.
+\uses{prp:dual-opt-general}
+\leanok
+A case of Proposition~\ref{prp:dual-opt-general}. The paper uses the vertices of the polytope $\mathcal H$: a maximal e-variable has mean $1$ under every member, so it lies in $1 + \operatorname{Span}\Phi$ by Lemma~\ref{lem:finite-span}.
 \end{proof}
-

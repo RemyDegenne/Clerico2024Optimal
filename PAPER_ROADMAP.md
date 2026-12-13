@@ -19,11 +19,11 @@ Paper: RemyDegenne/Clerico2024Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps 
 | R11 | One-sided polar of a set, compact exactly when the origin is interior to the convex hull | staged | S1 | proved | `ForLMLExplore/Analysis/Convex/Polar.lean` |
 | R12 | The null of a mean charges every point exactly when the mean set meets the relative interior of the convex hull of the values | staged | S2 | proved | `ForLMLExplore/EValues/MeanNull/EffectiveDomain.lean` |
 | R13 | Countably many sets charged by a constraint null are charged by a single member | staged | S3 | proved | `ForLMLExplore/EValues/ConstraintNull/CountableMixture.lean` |
-| R14 | The functions of mean zero under every member of an equality-constraint null are the combinations of the constraints | staged | S4 | todo | `ForLMLExplore/EValues/MeanNull/MeanZero.lean` |
+| R14 | The functions of mean zero under every member of an equality-constraint null are the combinations of the constraints | staged | S4 | proved | `ForLMLExplore/EValues/MeanNull/MeanZero.lean` |
 | R15 | A null that charges every point and has no minimal complete class of e-variables | staged | S5 | proved | `ForLMLExplore/EValues/Examples/NoMinimalCompleteClass.lean` |
 | R16 | Majorising and optimal e-classes of finite e-variables, the testing game, finite and countable spaces (§§2–3) | paper | | proved | `Cle2024/Defs.lean`, `Cle2024/Proposition1.lean`, `Cle2024/Lemma1.lean`, `Cle2024/Corollary1.lean`, `Cle2024/Lemma2.lean`, `Cle2024/Lemma3.lean`, `Cle2024/Proposition2.lean` |
 | R17 | Proper and minimal constraints, and the dual e-class (§§4–5) | paper | | proved | `Cle2024/Constraint.lean`, `Cle2024/Lemma4.lean`, `Cle2024/Lemma5.lean`, `Cle2024/Lemma6.lean`, `Cle2024/Lemma7.lean`, `Cle2024/Lemma8.lean`, `Cle2024/Lemma9.lean`, `Cle2024/Lemma14.lean`, `Cle2024/Lemma15.lean` |
-| R18 | Finite spaces, compatible and matching sets, and the span of a constraint (§§6–7) | paper | | todo | `Cle2024/Lemma10.lean`, `Cle2024/Proposition4.lean`, `Cle2024/Lemma11.lean`, `Cle2024/Lemma12.lean`, `Cle2024/Lemma13.lean`, `Cle2024/Proposition3.lean` |
+| R18 | Finite spaces, compatible and matching sets, and the span of a constraint (§§6–7) | paper | | proved | `Cle2024/Lemma10.lean`, `Cle2024/Proposition4.lean`, `Cle2024/Lemma11.lean`, `Cle2024/Lemma12.lean`, `Cle2024/Lemma13.lean`, `Cle2024/Proposition3.lean` |
 | R19 | Compact parameter sets and optimality of the dual e-class (§8) | paper | | proved | `Cle2024/DualEClass.lean`, `Cle2024/Lemma16.lean`, `Cle2024/Corollary2.lean`, `Cle2024/Lemma17.lean`, `Cle2024/Proposition5.lean`, `Cle2024/Theorem1.lean` |
 | R20 | Union of the supports, and loosely constrained hypotheses (§9) | paper | | proved | `Cle2024/Restriction.lean`, `Cle2024/Lemma18.lean`, `Cle2024/Proposition6.lean` |
 | R21 | A compact set interior to a convex hull is interior to the convex hull of finitely many of the points (Steinitz) | staged | S6 | proved | `ForLMLExplore/Analysis/Convex/InteriorConvexHull.lean` |
@@ -70,15 +70,17 @@ Paper: RemyDegenne/Clerico2024Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps 
   the mixture must be small enough to integrate the constraints. Lemma 8 uses it with a
   countable basis. No measurability of the sets or of the constraints is needed.
 - R14: from `forall_integral_nonpos_iff_exists_ae_le` for `f` and `-f`, and the absence of arbitrage
-  on the effective domain. Lemma 10 and Proposition 3 are corollaries, with no finite matching sets.
+  on the effective domain. Lemma 10 and Proposition 3 are corollaries, with no finite matching sets
+  (`IsProperConstraint.mem_constraintSpan_iff`). The file also characterises when the null of a mean is
+  contained in another one, by a linear map between the two centred statistics. The null of finitely many
+  constraints and the null of a mean are in the same file: a port can put the first theorem in
+  `EValues/ConstraintNull/`.
 - R15: the null of Proposition 2, the laws with mass at least `1 / 2` at `0` and the uniform law, has
   the same e-variables as the null of S5. EValues 1.4 cites the null of S5 for another purpose, that
   some hypotheses of its finitary complete classes cannot be dropped, so the item is not a target.
   Proved for any probability measure that charges no point in place of the uniform law, and for the
   larger nulls with the same e-variables, which include that of Proposition 2. Its blueprint
   environments are in `examples.tex`, not `library.tex`.
-- R14: the blueprint has no environment for it yet. The round that proves it
-  adds it to `library.tex`, and updates the `\uses` and the proofs of the results that it shortens.
 - R19, R20: `NoArbitrage.isOptimalEClass_looseDualEClass` is the common source of Theorem 1 and of
   Proposition 6, from R7, on any measurable space. Corollary 2 comes from the compactness of the bets in
   LMLExplore (`isCompact_meanBets_inter_direction`).
@@ -147,9 +149,12 @@ constraints `g i` on any measurable space and a measurable `f`:
   equal to a nonnegative combination of the constraints;
 - for the null of a mean of `Φ` equal to `m`, with `Φ` valued in a finite-dimensional inner product
   space, this says `f x = ⟪l, Φ x - m⟫` at every point that the null charges, for some `l`;
-- two statistics `Φ` and `Φ'`, with values in two spaces, that define the same nonempty null by
-  equality constraints have the same functions `⟪l, Φ - m⟫` and `⟪l', Φ' - m'⟫` on the points that the
-  null charges: the span of the constraints is determined by the null.
+- for two statistics `Φ` and `Φ'`, with values in two spaces, the null of a mean of `Φ` equal to `m` is
+  contained in the null of a mean of `Φ'` equal to `m'` exactly when `Φ' - m'` is a linear function of
+  `Φ - m` on the points that the first null charges;
+- so two statistics that define the same null by equality constraints have the same functions
+  `⟪l, Φ - m⟫` and `⟪l', Φ' - m'⟫` on the points that the null charges: the span of the constraints is
+  determined by the null.
 
 References: [Cle24, Lemma 10, Proposition 3]; a corollary of [LRR26, Theorem 3.1] (M. Larsson, A. Ramdas
 and J. Ruf, *Testing hypotheses generated by constraints*, arXiv:2504.02974v5).

@@ -60,7 +60,9 @@ status:
     Phase 2, areas E and F (2026-12-13): Theorem 1, Propositions 5 and 6, Lemmas 16-18 and
     Corollary 2 proved, from the complete class theorem of Larsson, Ramdas and Ruf in LMLExplore
     (Cle2024/DualEClass.lean).
-  sorry_count: 6
+    Phase 2, areas C and D (2026-12-13): Lemmas 10-13 and Propositions 3 and 4 proved, with the
+    library prerequisite R14. No sorry is left: the 27 headline results are proved.
+  sorry_count: 0
   sorry_in_definitions: 0
 
 automation:
@@ -162,9 +164,9 @@ alignment:
     - source: "prp:span — Proposition 3"
       lean: "Clerico2024Optimal.proposition_3"
       module: "Clerico2024Optimal.Cle2024.Proposition3"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
-      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space. The proof does not use that the space is proper."
     - source: "thm:dual-opt — Theorem 1"
       lean: "Clerico2024Optimal.theorem_1"
       module: "Clerico2024Optimal.Cle2024.Theorem1"
@@ -180,31 +182,31 @@ alignment:
     - source: "lem:finite-span — Lemma 10"
       lean: "Clerico2024Optimal.lemma_10"
       module: "Clerico2024Optimal.Cle2024.Lemma10"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "A finite metric space."
     - source: "prp:finite-dual-opt — Proposition 4"
       lean: "Clerico2024Optimal.proposition_4"
       module: "Clerico2024Optimal.Cle2024.Proposition4"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
-      note: "A finite metric space."
+      note: "A finite metric space. The proof does not use that the space is finite."
     - source: "lem:compatible — Lemma 11"
       lean: "Clerico2024Optimal.lemma_11"
       module: "Clerico2024Optimal.Cle2024.Lemma11"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space. The restriction is a set of measures on the subtype."
     - source: "lem:matching — Lemma 12"
       lean: "Clerico2024Optimal.lemma_12"
       module: "Clerico2024Optimal.Cle2024.Lemma12"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
     - source: "lem:matching-union — Lemma 13"
       lean: "Clerico2024Optimal.lemma_13"
       module: "Clerico2024Optimal.Cle2024.Lemma13"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "A metric space; the union of two matching sets, hence of finitely many."
     - source: "lem:params-union — Lemma 14"

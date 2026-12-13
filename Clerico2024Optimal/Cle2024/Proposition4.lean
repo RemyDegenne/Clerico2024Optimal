@@ -6,12 +6,14 @@ Authors: Remy Degenne
 module
 
 public import Clerico2024Optimal.Cle2024.Defs
+import Clerico2024Optimal.Cle2024.DualEClass
 
 /-!
 # Proposition 4: optimality on a finite sample space
 
 On a finite sample space, the dual e-class of a proper constraint is the optimal e-class
-[Cle24, Proposition 4].
+[Cle24, Proposition 4]. The proof is that of the general case, Theorem 1 of [Cle24], which comes
+from a complete class theorem (`IsProperConstraint.isOptimalEClass_dualEClass`).
 
 ## References
 
@@ -30,8 +32,12 @@ variable {𝓧 V : Type*} [Finite 𝓧] [MetricSpace 𝓧] [MeasurableSpace 𝓧
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {H : Set (Measure 𝓧)}
   {Φ : 𝓧 → V}
 
-/-- **The dual e-class is optimal on a finite sample space** [Cle24, Proposition 4]. -/
-theorem proposition_4 (hΦ : IsProperConstraint H Φ) : IsOptimalEClass H (dualEClass Φ) := by
-  sorry
+-- The statement keeps the hypotheses of [Cle24], which the proof does not all use.
+set_option linter.unusedSectionVars false in
+/-- **The dual e-class is optimal on a finite sample space** [Cle24, Proposition 4]. The proof does
+not use that `𝓧` is finite. -/
+@[nolint unusedArguments]
+theorem proposition_4 (hΦ : IsProperConstraint H Φ) : IsOptimalEClass H (dualEClass Φ) :=
+  hΦ.isOptimalEClass_dualEClass
 
 end Clerico2024Optimal

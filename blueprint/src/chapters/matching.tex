@@ -5,14 +5,15 @@ Area D. Section 7 of \cite{Cle24}.
 
 \begin{lemma}
 \label{lem:compatible}
-\lean{Clerico2024Optimal.lemma_11}
+\lean{Clerico2024Optimal.lemma_11, Clerico2024Optimal.measure_compl_eq_zero_of_support_subset}
 \leanok
 A closed set is compatible exactly when $0 \in \operatorname{conv}\Phi(S)$, and the restriction is then finitely constrained by $\Phi|_S$ \cite[Lemma 11]{Cle24}.
 \end{lemma}
 
 \begin{proof}
-\uses{lem:mean-hull}
-Carathéodory and the mean of a measure carried by $S$.
+\uses{lem:mean-hull, lem:restrict-constraint}
+\leanok
+A closed set contains the support of a measure exactly when it carries the measure. So $S$ is compatible exactly when $0$ is the mean of $\Phi|_S$ under some law on $S$, that is when $0 \in \operatorname{conv}\Phi(S)$ by Lemma~\ref{lem:mean-hull}. The restriction is Lemma~\ref{lem:restrict-constraint}.
 \end{proof}
 
 \begin{lemma}
@@ -23,20 +24,22 @@ A compatible set is matching exactly when the restriction is properly constraine
 \end{lemma}
 
 \begin{proof}
-\uses{lem:compatible, lem:full-support}
-Lemma~\ref{lem:full-support} on $S$.
+\uses{lem:compatible, lem:full-support, lem:restrict-constraint}
+\leanok
+Lemma~\ref{lem:full-support} on $S$: a law on the closed set $S$ has support $S$ exactly when its image in $\mathcal X$ has.
 \end{proof}
 
 \begin{lemma}
 \label{lem:matching-union}
-\lean{Clerico2024Optimal.lemma_13}
+\lean{Clerico2024Optimal.lemma_13, Clerico2024Optimal.isMatchingSet_support, Clerico2024Optimal.IsConstraint.isMatchingSet_union}
 \leanok
 Finite unions of matching sets are matching; finite sets lie in finite matching sets \cite[Lemma 13]{Cle24}.
 \end{lemma}
 
 \begin{proof}
 \uses{lem:finite-support}
-Mixtures, and Lemma~\ref{lem:finite-support}.
+\leanok
+The support of the mean of two members is the union of their supports. Each point is in a finite matching set by Lemma~\ref{lem:finite-support}.
 \end{proof}
 
 \begin{proposition}
@@ -47,7 +50,7 @@ Two constraints of a properly constrained hypothesis have the same span \cite[Pr
 \end{proposition}
 
 \begin{proof}
-\uses{lem:finite-span, lem:matching-union, lem:matching, lem:compatible}
-Lemma~\ref{lem:finite-span} on finite matching sets, and a dimension count \cite[Lemma 19]{Cle24}.
+\uses{lem:span-mean-zero, lem:charged}
+\leanok
+Both constraints are proper by Lemma~\ref{lem:charged}, and Lemma~\ref{lem:span-mean-zero} describes the span from the hypothesis alone. The paper uses Lemma~\ref{lem:finite-span} on finite matching sets, and a dimension count \cite[Lemma 19]{Cle24}.
 \end{proof}
-

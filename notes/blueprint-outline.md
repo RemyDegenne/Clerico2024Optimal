@@ -61,7 +61,7 @@ Written 2026-12-13, on LMLExplore `fa6a0a4`.
 | `matching.tex` | D | Lemmas 11–13, Proposition 3 |
 | `optimality.tex` | E | Lemmas 16, 17, Corollary 2, Proposition 5, Theorem 1 |
 | `extensions.tex` | F | Lemma 18, Proposition 6 |
-| `library.tex` | — | Means and convex hulls, one-sided polars, points charged by the null of a mean, members that dominate countably many members (R8, R11–R13) |
+| `library.tex` | — | Means and convex hulls, one-sided polars, points charged by the null of a mean, functions of mean zero, members that dominate countably many members (R8, R11–R14, R21) |
 
 ## Proof routes
 
@@ -83,6 +83,13 @@ Written 2026-12-13, on LMLExplore `fa6a0a4`.
   the compactness in Lemma 16 through `isCompact_oneSidedPolar_innerₗ_iff`).
 - **C, D, E.** The paper's route: finite spaces through the vertices of the polytope `H`; matching
   sets; compactness of `Λ_Φ` for a minimal constraint; a countable dense set and σ-compactness.
+- **C, D, as proved.** The span of a proper constraint is the set of the measurable functions with mean
+  `0` under every member, on any sample space (`IsProperConstraint.mem_constraintSpan_iff` in
+  `Cle2024/Lemma10.lean`). It comes from a library-shaped fact, R14: under the null of a mean of `Φ`
+  equal to `m`, these functions are the linear forms of `Φ - m` on the charged points. Lemma 10 and
+  Proposition 3 are then corollaries, without finite matching sets, dimension count or [Cle24,
+  Lemma 19]. Proposition 4 is a case of `IsProperConstraint.isOptimalEClass_dualEClass`, without the
+  vertices of `H`. Lemmas 11–13 follow the paper.
 - **Shortcut for E and F.** For a proper constraint every point is charged (Lemma 4), so the
   quasi-sure filter of the null is `⊤`: LMLExplore's complete class
   (`meanNull_singleton_eq_constraintNull` and `EValues/ConstraintNull/`) or [Cle26b, Proposition 1]

@@ -6,6 +6,11 @@ Authors: Remy Degenne
 module
 
 public import Clerico2024Optimal.Cle2024.Defs
+import Clerico2024Optimal.Cle2024.Constraint
+import Clerico2024Optimal.Cle2024.Lemma11
+import Clerico2024Optimal.Cle2024.Lemma8
+import Clerico2024Optimal.Cle2024.Restriction
+import TauCeti.MeasureTheory.Measure.Support
 
 /-!
 # Lemma 12: matching sets
@@ -32,6 +37,18 @@ variable {𝓧 V : Type*} [MetricSpace 𝓧] [ProperSpace 𝓧] [MeasurableSpace
 /-- **Matching sets are those with a properly constrained restriction** [Cle24, Lemma 12]. -/
 theorem lemma_12 (hH : IsProperlyConstrained H) {S : Set 𝓧} (hS : IsCompatibleSet H S) :
     IsMatchingSet H S ↔ IsProperlyConstrained (restrictHyp H S) := by
-  sorry
+  obtain ⟨m, Φ, hΦ, -⟩ := hH
+  have := ProperSpace.of_isClosed hS.1
+  -- the restriction is properly constrained when it has a fully supported member
+  rw [lemma_8 ((lemma_11 hΦ hS.1).2 hS)]
+  refine ⟨fun ⟨_, P, hP, hPS⟩ ↦ ?_, fun ⟨Q, hQ, hQS⟩ ↦ ⟨hS.1, _, hQ, ?_⟩⟩
+  · obtain ⟨Q, hQ, hQP, -⟩ := exists_mem_restrictHyp_map_eq hS.1.measurableSet hP
+      (measure_compl_eq_zero_of_support_subset hPS.subset)
+    refine ⟨Q, hQ, ?_⟩
+    rw [← hQP, Measure.support_map_eq_closure_image Q Measure.support_mem_ae continuous_subtypeVal,
+      (hS.1.isClosedMap_subtypeVal _ Measure.isClosed_support).closure_eq] at hPS
+    exact Subtype.val_injective.image_injective (by rw [hPS, image_univ, Subtype.range_coe])
+  · rw [Measure.support_map_eq_closure_range Q hQS continuous_subtypeVal, Subtype.range_coe,
+      hS.1.closure_eq]
 
 end Clerico2024Optimal

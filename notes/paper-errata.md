@@ -89,3 +89,83 @@ are numbered `E1`, `E2`, … and never renumbered.
 - **Lean:** not formalized.
 - **Kind:** typo.
 - **Found:** round of 2026-12-13, on areas E and F.
+
+## E7. Proofs of Lemmas 4 and 8: no value of `Φ` need be in the relative interior
+
+- **Where:** arXiv:2412.21125v3, Appendix A. Proof of Lemma 4: "Hence, `𝒞` has non-empty relative
+  interior and there is `x₀ ∈ 𝒳` such that `Φ(x₀) ∈ relint 𝒞`." Proof of Lemma 8, converse: "As the
+  relative interior of a non-empty set is non-empty, `supp P ⊆ Φ⁻¹(∂𝒞) ⊊ 𝒳`."
+- **Error:** the relative interior of `𝒞 = conv Φ(𝒳)` is not empty, but `Φ` need not take a value in it,
+  and `Φ⁻¹(∂𝒞)` can be the whole of `𝒳`. On `𝒳 = {0, 1}`, for `Φ(x) = x`, the hypothesis is `{δ₀}`,
+  `𝒞 = [0, 1]` and `0 ∈ ∂𝒞`, as in both proofs, but `Φ(𝒳) = {0, 1} = ∂𝒞`.
+- **Correction:** use a hyperplane in place of the relative boundary. Since `0 ∈ ∂𝒞`, there is a
+  supporting hyperplane `π` of `𝒞` that contains `0` and does not contain `𝒞`. Then some `x₀ ∈ 𝒳` has
+  `Φ(x₀) ∉ π`, and `supp P ⊆ Φ⁻¹(π)` for every `P ∈ ℋ` (Lemma 23, for the continuous `Φ`), so `x₀` is
+  in the support of no member of `ℋ`. This proves both claims.
+- **Lean:** the statements are not affected. `Clerico2024Optimal.lemma_4` and
+  `Clerico2024Optimal.lemma_8` state them as in the paper, with another proof
+  (`ProbabilityTheory.effectiveDomain_meanNull_eq_univ_iff`).
+- **Kind:** gap in the proof.
+- **Found:** round of 2026-12-13, on areas C and D.
+
+## E8. Lemma 23: the claim on the supports needs a continuous `Φ`
+
+- **Where:** arXiv:2412.21125v3, Appendix B.2, Lemma 23 (on the measures `P` with `⟨P, Φ⟩ = 0`),
+  second claim: for a Borel `Φ`, if `0 ∈ ∂𝒞`, then `supp P ⊆ Φ⁻¹(⋂ π) ⊆ Φ⁻¹(∂𝒞)`, for the supporting
+  hyperplanes `π` of `𝒞` that contain `0`.
+- **Error:** `P` gives mass `1` to `Φ⁻¹(⋂ π)`, but its support is only contained in the closure of this
+  set, which need not be closed when `Φ` is only Borel. On `𝒳 = [0, 1]`, for `Φ(0) = 1`, `Φ(1) = 2` and
+  `Φ = 0` on `(0, 1)`, one has `𝒞 = [0, 2]`, `⋂ π = {0}`, and the uniform law `P` has `⟨P, Φ⟩ = 0`. Its
+  support is `[0, 1]`, but `Φ⁻¹({0}) = (0, 1)` and `Φ⁻¹(∂𝒞) = (0, 1]`. The proof of the first claim has
+  a related problem: it applies the lemma, stated for a closed `𝒳`, to the set
+  `𝒳₀ = {x ∈ 𝒳 | Φ(x)·v = 0}`, which is closed when `Φ` is continuous.
+- **Correction:** assume that `Φ` is continuous, as it is wherever the paper uses the lemma; or, for a
+  Borel `Φ`, replace `supp P ⊆ Φ⁻¹(F)` by `P(Φ⁻¹(F)) = 1`. The first claim holds for a Borel `Φ` on any
+  measurable space. In its proof, `𝒳₀ ≅ ℝ^{m-1}` should be: `Φ(𝒳₀)` is in a hyperplane, isomorphic to
+  `ℝ^{m-1}`.
+- **Lean:** not a headline result. The first claim is LMLExplore's
+  `Convex.integral_mem_of_finiteDimensional`, and the almost sure form of the second one is
+  `Convex.ae_mem_of_integral_mem_of_isExtreme`.
+- **Kind:** missing hypothesis.
+- **Found:** round of 2026-12-13, on areas C and D.
+
+## E9. Proof of Lemma 8: the normalising constant is inverted
+
+- **Where:** arXiv:2412.21125v3, Appendix A, proof of Lemma 8: "`⟨P, ‖Φ‖₁⟩ = ξ ∑ α_i z_i ≤ ξ ∑ 2^{-i} =
+  ξ`", for `P = ∑ (α_i / ξ) P_i`.
+- **Error:** as in the proof of Lemma 18 (E5), the integral is `ξ⁻¹ ∑ α_i ζ_i`, and the bound is `ξ⁻¹`.
+  The same proof has `P_i({x}) > 0` for `P_i({x_i}) > 0`, `P ∈ 𝒫_Φ` for `P_i ∈ 𝒫_Φ`, `z_i` for `ζ_i`, and
+  `supp Φ ⊇ (x_i)` for `supp P ⊇ (x_i)`.
+- **Correction:** `⟨P, ‖Φ‖₁⟩ = ξ⁻¹ ∑ α_i ζ_i ≤ ξ⁻¹ ∑ 2^{-i} = ξ⁻¹`. The conclusion, that the integral is
+  finite, is not affected.
+- **Lean:** the statement is not affected. `Clerico2024Optimal.lemma_8` states it as in the paper.
+- **Kind:** typo.
+- **Found:** round of 2026-12-13, on areas C and D.
+
+## E10. Proof of Lemma 19: the coefficients are missing
+
+- **Where:** arXiv:2412.21125v3, Appendix B.1, proof of Lemma 19 (on the restriction of a linearly
+  independent family to finitely many points): "it cannot be that `f_m = ∑_{i=1}^{m-1} f_i` on the whole
+  `𝒳`".
+- **Error:** the coefficients `λ_i`, defined in the sentence before, are missing. In the first paragraph
+  of the proof, the sum `∑_{i=1}^n α_i f_i|_S` should stop at `m`.
+- **Correction:** "it cannot be that `f_m = ∑_{i=1}^{m-1} λ_i f_i` on the whole `𝒳`", which is what the
+  next sentence uses.
+- **Lean:** not formalized: the Lean proofs of Lemma 16 and Proposition 3 do not use this lemma.
+- **Kind:** typo.
+- **Found:** round of 2026-12-13, on areas C and D.
+
+## E11. Proof of Proposition 3: a basis of the span, not the span
+
+- **Where:** arXiv:2412.21125v3, Section 7, proof of Proposition 3: "it is enough to show that
+  `Span Φ' ⊆ Span Φ`, or equivalently that, for any `φ ∈ Span Φ'`, `Span Φ ∪ {φ}` is not a linearly
+  independent family".
+- **Error:** `Span Φ` contains `0`, so `Span Φ ∪ {φ}` is never linearly independent, and this is not
+  equivalent to `φ ∈ Span Φ`.
+- **Correction:** replace `Span Φ` by a basis of it: for `d = dim Span Φ` and a basis `φ_1, …, φ_d`, the
+  family `φ_1, …, φ_d, φ` is not linearly independent. This is the family of `d + 1` functions to which
+  the proof applies Lemma 19, and the proof is then complete.
+- **Lean:** the statement is not affected. `Clerico2024Optimal.proposition_3` states it as in the
+  paper, with another proof.
+- **Kind:** typo.
+- **Found:** round of 2026-12-13, on areas C and D.
