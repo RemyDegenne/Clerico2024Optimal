@@ -1,0 +1,30 @@
+module  -- shake: keep-all --deprecated_module: ignore
+
+public import Clerico2024Optimal.Cle2024.Corollary1
+public import Clerico2024Optimal.Cle2024.Corollary2
+public import Clerico2024Optimal.Cle2024.Defs
+public import Clerico2024Optimal.Cle2024.Lemma1
+public import Clerico2024Optimal.Cle2024.Lemma10
+public import Clerico2024Optimal.Cle2024.Lemma11
+public import Clerico2024Optimal.Cle2024.Lemma12
+public import Clerico2024Optimal.Cle2024.Lemma13
+public import Clerico2024Optimal.Cle2024.Lemma14
+public import Clerico2024Optimal.Cle2024.Lemma15
+public import Clerico2024Optimal.Cle2024.Lemma16
+public import Clerico2024Optimal.Cle2024.Lemma17
+public import Clerico2024Optimal.Cle2024.Lemma18
+public import Clerico2024Optimal.Cle2024.Lemma2
+public import Clerico2024Optimal.Cle2024.Lemma3
+public import Clerico2024Optimal.Cle2024.Lemma4
+public import Clerico2024Optimal.Cle2024.Lemma5
+public import Clerico2024Optimal.Cle2024.Lemma6
+public import Clerico2024Optimal.Cle2024.Lemma7
+public import Clerico2024Optimal.Cle2024.Lemma8
+public import Clerico2024Optimal.Cle2024.Lemma9
+public import Clerico2024Optimal.Cle2024.Proposition1
+public import Clerico2024Optimal.Cle2024.Proposition2
+public import Clerico2024Optimal.Cle2024.Proposition3
+public import Clerico2024Optimal.Cle2024.Proposition4
+public import Clerico2024Optimal.Cle2024.Proposition5
+public import Clerico2024Optimal.Cle2024.Proposition6
+public import Clerico2024Optimal.Cle2024.Theorem1

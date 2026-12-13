@@ -1,0 +1,29 @@
+\chapter{Extensions}
+\label{chap:extensions}
+
+Area F. Section 9 and Appendix C of \cite{Cle24}.
+
+\begin{lemma}
+\label{lem:restrict-supports}
+\lean{Clerico2024Optimal.lemma_18}
+\leanok
+A finitely constrained hypothesis is properly constrained on the union of the supports of its members, which is closed \cite[Lemma 18]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:full-support, lem:compatible}
+The union is the preimage of the face of the convex hull containing $0$ in its relative interior.
+\end{proof}
+
+\begin{proposition}
+\label{prp:loosely}
+\lean{Clerico2024Optimal.proposition_6}
+\leanok
+The optimal e-class of a properly loosely constrained hypothesis is the set of the nonnegative $1 - \langle l, \Phi\rangle - \sum_i k_i \Psi_i$ with $k \ge 0$ \cite[Proposition 6]{Cle24}.
+\end{proposition}
+
+\begin{proof}
+\uses{thm:dual-opt}
+Maximality through the equality-constrained sub-hypothesis; domination by the complete class of \cite{LRR26} for the inequality constraints, every point being charged \cite[Appendix C]{Cle24}.
+\end{proof}
+

@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_lemma_14",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Clerico2024Optimal.lemma_14"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

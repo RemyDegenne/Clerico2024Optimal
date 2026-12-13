@@ -1,6 +1,6 @@
-# Paper roadmap: <title of the paper>
+# Paper roadmap: Optimal e-value testing for properly constrained hypotheses
 
-Paper: PAPEROWNER/PAPERREPO · LMLExplore none · LMLRoadmaps none · Refreshed never
+Paper: RemyDegenne/Clerico2024Optimal · LMLExplore none · LMLRoadmaps none · Refreshed never
 
 ## Items
 

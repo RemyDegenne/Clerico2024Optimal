@@ -1,0 +1,65 @@
+\chapter{Optimality of the dual e-class}
+\label{chap:optimality}
+
+Area E. Section 8 of \cite{Cle24}.
+
+\begin{lemma}
+\label{lem:min-compact}
+\lean{Clerico2024Optimal.lemma_16}
+\leanok
+A constraint is minimal exactly when $\Lambda_\Phi$ is compact, exactly when $\Lambda_{\Phi|S^\star}$ is compact for a finite matching set $S^\star$; then $\Lambda_{\Phi|S}$ is compact and closed sets are matching above $S^\star$ \cite[Lemma 16]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:minimal-indep, lem:matching-union, lem:full-support}
+Lemma~\ref{lem:minimal-indep} and \cite[Lemma 20]{Cle24}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:seq-compact}
+\lean{Clerico2024Optimal.corollary_2}
+\leanok
+Sequences of dual e-variables have pointwise convergent subsequences in the dual e-class \cite[Corollary 2]{Cle24}.
+\end{corollary}
+
+\begin{proof}
+\uses{lem:min-compact, lem:minimal-exists, prp:span}
+Compactness of $\Lambda_\Phi$ for a minimal constraint.
+\end{proof}
+
+\begin{lemma}
+\label{lem:countable-dom}
+\lean{Clerico2024Optimal.lemma_17}
+\leanok
+Every e-variable is below a dual e-variable on a countable set \cite[Lemma 17]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+\uses{prp:finite-dual-opt, lem:min-compact, lem:matching-union, lem:params-union}
+Proposition~\ref{prp:finite-dual-opt} on increasing finite matching sets and compactness.
+\end{proof}
+
+\begin{proposition}
+\label{prp:compact-dual-opt}
+\lean{Clerico2024Optimal.proposition_5}
+\leanok
+On a compact space, the dual e-class is optimal \cite[Proposition 5]{Cle24}.
+\end{proposition}
+
+\begin{proof}
+\uses{lem:countable-dom, cor:seq-compact, lem:dual-maximal, lem:max-opt}
+A dense sequence of dual e-variables and Lemma~\ref{lem:countable-dom}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:dual-opt}
+\lean{Clerico2024Optimal.theorem_1}
+\leanok
+For a properly constrained hypothesis, the dual e-class is the optimal e-class \cite[Theorem 1]{Cle24}.
+\end{theorem}
+
+\begin{proof}
+\uses{prp:compact-dual-opt, lem:min-compact, lem:dual-maximal, lem:max-opt}
+$\sigma$-compactness and Proposition~\ref{prp:compact-dual-opt}; or, directly, the complete class for constraint nulls of \cite{LRR26} with every point charged.
+\end{proof}
+

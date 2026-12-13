@@ -1,7 +1,7 @@
 # A paper project on top of LMLExplore. LMLExplore brings Mathlib, Tau Ceti and LML at the versions
 # it pins: never require them here, or at other revisions (`scripts/check-pins.sh` checks).
-name = "PaperLib"
-defaultTargets = ["PaperLib"]
+name = "Clerico2024Optimal"
+defaultTargets = ["Clerico2024Optimal"]
 lintDriver = "batteries/runLinter"
 
 [leanOptions]
@@ -25,7 +25,7 @@ name = "checkdecls"
 git = "https://github.com/PatrickMassot/checkdecls.git"
 
 [[lean_lib]]
-name = "PaperLib"
+name = "Clerico2024Optimal"
 
 # Comparator (https://github.com/leanprover/comparator) challenge and solution modules for the
 # headline results listed in formalization.yaml; see comparator/README.md. One library with a stub
@@ -39,4 +39,31 @@ leanOptions = { weak.linter.mathlibStandardSet = false, weak.linter.style.header
 globs = [
   "Comparator",
   "Solution",
+  "Challenge_proposition_1",
+  "Challenge_lemma_1",
+  "Challenge_corollary_1",
+  "Challenge_lemma_2",
+  "Challenge_lemma_3",
+  "Challenge_proposition_2",
+  "Challenge_lemma_4",
+  "Challenge_lemma_5",
+  "Challenge_lemma_6",
+  "Challenge_lemma_7",
+  "Challenge_lemma_8",
+  "Challenge_proposition_3",
+  "Challenge_theorem_1",
+  "Challenge_lemma_9",
+  "Challenge_lemma_10",
+  "Challenge_proposition_4",
+  "Challenge_lemma_11",
+  "Challenge_lemma_12",
+  "Challenge_lemma_13",
+  "Challenge_lemma_14",
+  "Challenge_lemma_15",
+  "Challenge_lemma_16",
+  "Challenge_corollary_2",
+  "Challenge_lemma_17",
+  "Challenge_proposition_5",
+  "Challenge_lemma_18",
+  "Challenge_proposition_6",
 ]

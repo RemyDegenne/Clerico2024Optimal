@@ -5,55 +5,60 @@
 version: "v0.4"
 
 project:
-  name: "PAPERREPO"
+  name: "Clerico2024Optimal"
   description: >-
-    <One paragraph: which paper, which results, on which libraries (LMLExplore, and through it
-    LML, Tau Ceti and Mathlib), in which generality, and the two-phase plan (phase 1 sorry-ed
-    headline statements with comparator challenges, phase 2 proofs).>
+    A formalization of E. Clerico, "Optimal e-value testing for properly constrained hypotheses"
+    (arXiv:2412.21125v3), on top of LMLExplore and through it LML, Tau Ceti and Mathlib: majorising
+    and optimal e-classes, their existence on finite and countable spaces and a counterexample, and
+    the optimality of the dual e-class for hypotheses given by finitely many continuous equality
+    constraints, and for loosely constrained hypotheses, on proper metric spaces. Phase 1: sorry-ed
+    headline statements with comparator challenges; phase 2: proofs.
   authors:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   responsible_maintainers:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   license: "Apache-2.0"
-  repository: "https://github.com/PAPEROWNER/PAPERREPO"
-  blueprint: "https://PAPEROWNER.github.io/PAPERREPO/blueprint/"
+  repository: "https://github.com/RemyDegenne/Clerico2024Optimal"
+  blueprint: "https://RemyDegenne.github.io/Clerico2024Optimal/blueprint/"
 
 repository:
   role: "substantive-development"
 
 sources:
-  - title: "<Paper title>"
+  - title: "Optimal e-value testing for properly constrained hypotheses"
     authors:
-      - "<Paper author>"
-    id: "<Venue year, paper number or arXiv id, with the revision whose numbering the citations use>"
-    type: "conference-paper"
-    location: "<Which results of the paper are formalized; see status.scope>"
+      - "Eugenio Clerico"
+    id: "arXiv:2412.21125v3; citations use the numbering of v3"
+    type: "preprint"
+    location: "Proposition 1, Lemmas 1-18, Corollaries 1-2, Propositions 2-6 and Theorem 1; see status.scope"
     relationship: "formalizes"
-    license: ""
+    license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
     note: >-
-      <Where the paper source lives (source/), that the blueprint is a derived artifact of this
-      project, and whether the formalizer is an author. Errors found in the paper are in
-      notes/paper-errata.md.>
+      The arXiv TeX source of v3 is in source/, under its CC BY 4.0 license. The blueprint is a
+      derived artifact of this project. The formalizer is not an author of the paper. Errors found
+      in the paper are in notes/paper-errata.md.
 
 related_formalizations: []   # earlier or parallel formalizations of this paper, if any
 
 classification:
-  arxiv: ["<primary arXiv category>"]
+  arxiv: ["math.ST"]
   msc2020:
-    - "<MSC code>"   # <meaning>
+    - "62C07"   # Complete class results in statistical decision theory
+    - "62L10"   # Sequential statistical analysis
 
 status:
   scope: >-
-    <Phase 1: list every headline result with its Lean name and blueprint label.
-    Phase 2: what is proved, what is not, and the dated history of major changes.>
-  sorry_count: 0
+    Phase 1 (2026-12-13): 27 headline results stated with sorry, one file each in
+    Clerico2024Optimal/Cle2024/, listed in alignment.statements with their blueprint labels; the
+    objects are in Cle2024/Defs.lean.
+  sorry_count: 27
   sorry_in_definitions: 0
 
 automation:
   methods:
     - method: "agent"
-      models: ["<the Claude models that wrote the code, e.g. claude-opus-5-5>"]
+      models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: >-
         The formalize-paper skill of the lml plugin
@@ -65,14 +70,16 @@ review:
   # unchecked until the phase-1 statement check; then self-assessed once the user has checked the
   # statements (author-verified when the user is an author of the paper), agent-reviewed while only
   # an agent has.
-  status: "unchecked"
-  reviewers: []
+  status: "agent-reviewed"
+  reviewers: ["claude-opus-5-5"]
   notes: >-
-    <Who checked the headline statements against the paper, and when. Comparator checks that the
-    project proves exactly them.>
+    The headline statements were checked against arXiv:2412.21125v3 by the agent that wrote them
+    (claude-opus-5-5), on 2026-12-13; the user chose agent review. The check found no error in the
+    paper; the proof of Proposition 6 in Appendix C is a sketch. Comparator checks that the project
+    proves exactly them.
 
 alignment:
-  namespace: "PaperLib"
+  namespace: "Clerico2024Optimal"
   note: >-
     The full source-to-Lean map is the blueprint: each environment of blueprint/src/chapters/*.tex
     carries a \lean{} tag. Only the headline statements are repeated here. Each has its Literature
@@ -80,9 +87,163 @@ alignment:
     statement is more general), narrowMatch (the paper's is) or hasPart; and its entry in
     notes/paper-errata.md when the paper had to be corrected.
   statements:
-    - source: "<blueprint label> — <Theorem 1 of the paper>"
-      lean: "PaperLib.<name>"
-      module: "PaperLib.PaperResults.<File>"
+    - source: "prp:game — Proposition 1"
+      lean: "Clerico2024Optimal.proposition_1"
+      module: "Clerico2024Optimal.Cle2024.Proposition1"
+      status: "stated"
+      relation: "broadMatch"
+      note: "The wealth stays below 1/delta, for every delta; e-variables with values in [0, infinity]."
+    - source: "lem:max-opt — Lemma 1"
+      lean: "Clerico2024Optimal.lemma_1"
+      module: "Clerico2024Optimal.Cle2024.Lemma1"
       status: "stated"
       relation: "exactMatch"
-      # erratum: "E1"
+    - source: "cor:uncharged — Corollary 1"
+      lean: "Clerico2024Optimal.corollary_1"
+      module: "Clerico2024Optimal.Cle2024.Corollary1"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any measurable space with measurable singletons and any set of measures."
+    - source: "lem:finite-opt — Lemma 2"
+      lean: "Clerico2024Optimal.lemma_2"
+      module: "Clerico2024Optimal.Cle2024.Lemma2"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any finite measurable space with measurable singletons and any set of measures."
+    - source: "lem:countable-opt — Lemma 3"
+      lean: "Clerico2024Optimal.lemma_3"
+      module: "Clerico2024Optimal.Cle2024.Lemma3"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any countable measurable space with measurable singletons and any set of measures."
+    - source: "prp:no-optimal — Proposition 2"
+      lean: "Clerico2024Optimal.proposition_2"
+      module: "Clerico2024Optimal.Cle2024.Proposition2"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "lem:charged — Lemma 4"
+      lean: "Clerico2024Optimal.lemma_4"
+      module: "Clerico2024Optimal.Cle2024.Lemma4"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A metric space in place of a closed subset of R^n."
+    - source: "lem:finite-support — Lemma 5"
+      lean: "Clerico2024Optimal.lemma_5"
+      module: "Clerico2024Optimal.Cle2024.Lemma5"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A metric space in place of a closed subset of R^n."
+    - source: "lem:minimal-indep — Lemma 6"
+      lean: "Clerico2024Optimal.lemma_6"
+      module: "Clerico2024Optimal.Cle2024.Lemma6"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Linear independence of the components as injectivity of l -> <l, Phi>; any topological space."
+    - source: "lem:minimal-exists — Lemma 7"
+      lean: "Clerico2024Optimal.lemma_7"
+      module: "Clerico2024Optimal.Cle2024.Lemma7"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any topological space."
+    - source: "lem:full-support — Lemma 8"
+      lean: "Clerico2024Optimal.lemma_8"
+      module: "Clerico2024Optimal.Cle2024.Lemma8"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
+    - source: "prp:span — Proposition 3"
+      lean: "Clerico2024Optimal.proposition_3"
+      module: "Clerico2024Optimal.Cle2024.Proposition3"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
+    - source: "thm:dual-opt — Theorem 1"
+      lean: "Clerico2024Optimal.theorem_1"
+      module: "Clerico2024Optimal.Cle2024.Theorem1"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space. Assumes a proper constraint, which every constraint of a properly constrained hypothesis is (Lemma 4)."
+    - source: "lem:dual-maximal — Lemma 9"
+      lean: "Clerico2024Optimal.lemma_9"
+      module: "Clerico2024Optimal.Cle2024.Lemma9"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A metric space in place of a closed subset of R^n."
+    - source: "lem:finite-span — Lemma 10"
+      lean: "Clerico2024Optimal.lemma_10"
+      module: "Clerico2024Optimal.Cle2024.Lemma10"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A finite metric space."
+    - source: "prp:finite-dual-opt — Proposition 4"
+      lean: "Clerico2024Optimal.proposition_4"
+      module: "Clerico2024Optimal.Cle2024.Proposition4"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A finite metric space."
+    - source: "lem:compatible — Lemma 11"
+      lean: "Clerico2024Optimal.lemma_11"
+      module: "Clerico2024Optimal.Cle2024.Lemma11"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space. The restriction is a set of measures on the subtype."
+    - source: "lem:matching — Lemma 12"
+      lean: "Clerico2024Optimal.lemma_12"
+      module: "Clerico2024Optimal.Cle2024.Lemma12"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
+    - source: "lem:matching-union — Lemma 13"
+      lean: "Clerico2024Optimal.lemma_13"
+      module: "Clerico2024Optimal.Cle2024.Lemma13"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A metric space; the union of two matching sets, hence of finitely many."
+    - source: "lem:params-union — Lemma 14"
+      lean: "Clerico2024Optimal.lemma_14"
+      module: "Clerico2024Optimal.Cle2024.Lemma14"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any family of sets, not only sequences."
+    - source: "lem:params-closed — Lemma 15"
+      lean: "Clerico2024Optimal.lemma_15"
+      module: "Clerico2024Optimal.Cle2024.Lemma15"
+      status: "stated"
+      relation: "broadMatch"
+      note: "No continuity of Phi."
+    - source: "lem:min-compact — Lemma 16"
+      lean: "Clerico2024Optimal.lemma_16"
+      module: "Clerico2024Optimal.Cle2024.Lemma16"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
+    - source: "cor:seq-compact — Corollary 2"
+      lean: "Clerico2024Optimal.corollary_2"
+      module: "Clerico2024Optimal.Cle2024.Corollary2"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
+    - source: "lem:countable-dom — Lemma 17"
+      lean: "Clerico2024Optimal.lemma_17"
+      module: "Clerico2024Optimal.Cle2024.Lemma17"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
+    - source: "prp:compact-dual-opt — Proposition 5"
+      lean: "Clerico2024Optimal.proposition_5"
+      module: "Clerico2024Optimal.Cle2024.Proposition5"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A compact metric space."
+    - source: "lem:restrict-supports — Lemma 18"
+      lean: "Clerico2024Optimal.lemma_18"
+      module: "Clerico2024Optimal.Cle2024.Lemma18"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
+    - source: "prp:loosely — Proposition 6"
+      lean: "Clerico2024Optimal.proposition_6"
+      module: "Clerico2024Optimal.Cle2024.Proposition6"
+      status: "stated"
+      relation: "broadMatch"
+      note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space. Slack constraints indexed by a finite type."

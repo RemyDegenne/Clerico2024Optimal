@@ -1,0 +1,75 @@
+\chapter{Optimal e-classes}
+\label{chap:general}
+
+Area A. Sections 2 and 3 of \cite{Cle24}.
+
+\begin{proposition}
+\label{prp:game}
+\lean{Clerico2024Optimal.proposition_1}
+\leanok
+In the testing game with independent draws from a member of $\mathcal H$, the cumulative reward stays below $\log(1/\delta)$ with probability at least $1-\delta$ \cite[Proposition 1]{Cle24}.
+\end{proposition}
+
+\begin{proof}
+Ville's inequality for the wealth, a nonnegative supermartingale.
+\end{proof}
+
+\begin{lemma}
+\label{lem:max-opt}
+\lean{Clerico2024Optimal.lemma_1}
+\leanok
+Majorising e-classes contain the maximal e-variables; an optimal e-class exists exactly when a majorising e-class has only maximal members, and is then the set of the maximal e-variables \cite[Lemma 1]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+The pointwise order; \cite[Lemma 6.2]{LRR26} for the filter $\top$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:uncharged}
+\lean{Clerico2024Optimal.corollary_1}
+\leanok
+A point charged by no member excludes an optimal e-class \cite[Corollary 1]{Cle24}.
+\end{corollary}
+
+\begin{proof}
+\uses{lem:max-opt}
+$E + \mathbf 1_{x_0}$ is an e-variable strictly above $E$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:finite-opt}
+\lean{Clerico2024Optimal.lemma_2}
+\leanok
+On a finite space whose points are all charged, the optimal e-class exists \cite[Lemma 2]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:max-opt}
+Compactness of the e-variables in $\mathbb R^d$ and successive maximization.
+\end{proof}
+
+\begin{lemma}
+\label{lem:countable-opt}
+\lean{Clerico2024Optimal.lemma_3}
+\leanok
+On a countable space whose points are all charged, the optimal e-class exists \cite[Lemma 3]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:max-opt}
+A transfinite increasing family with rational witnesses at its jumps.
+\end{proof}
+
+\begin{proposition}
+\label{prp:no-optimal}
+\lean{Clerico2024Optimal.proposition_2}
+\leanok
+A hypothesis on $[0,1]$ charging every point with no optimal e-class \cite[Proposition 2]{Cle24}.
+\end{proposition}
+
+\begin{proof}
+\uses{lem:max-opt}
+No e-variable with $E(1) = 2$ is maximal \cite[Appendix A]{Cle24}.
+\end{proof}
+

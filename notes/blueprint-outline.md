@@ -1,0 +1,85 @@
+# Blueprint outline
+
+Written 2026-12-13, on LMLExplore `fa6a0a4`.
+
+## Source and scope
+
+- **[Cle24]** E. Clerico, *Optimal e-value testing for properly constrained hypotheses*,
+  arXiv:2412.21125v3, CC BY 4.0, TeX source in `source/`. Separate counters (Theorem 1,
+  Propositions 1–6, Corollaries 1–3, Lemmas 1–28, Definitions 1–10).
+- **Scope.** Every numbered result of §§2–9: Proposition 1, Lemmas 1–18, Corollaries 1–2,
+  Propositions 2–6 and Theorem 1. The appendix results (Lemmas 19–28, Corollary 3) are proof steps.
+  Not formalized: the unnumbered applications of §10 (confidence sequences for bounded and
+  heavy-tailed means, the ellipse of the heavy-tailed dual class).
+
+## Modelling
+
+- **Sample space.** The paper's closed `X ⊆ ℝⁿ` becomes a type `𝓧` with a Borel σ-algebra, with
+  for each result the structure its proof needs: a proper metric space where σ-compactness,
+  separability or supports of full mass are used (Lemmas 8, 11, 12, 16–18, Propositions 3, 6,
+  Corollary 2, Theorem 1), a metric space elsewhere, a compact or finite one for Propositions 4, 5 and
+  Lemma 10, and only a measurable space for §3. This matters: the `unusedArguments` linter rejects
+  an unused instance argument, and the statements are frozen.
+- **E-variables** are Statlib's `IsEVar` with values in `[0, ∞]`, restricted to those finite
+  everywhere (`finiteEVars H`), as in [Cle24, Definition 1]: with `∞` allowed, Corollary 1 fails
+  (for `H = {δ₀}` on `{0, 1}`, the e-variable `(1, ∞)` dominates all others).
+- **Majorising, optimal, maximal**: `Filter.IsCompleteClass ⊤ (finiteEVars H)` (LMLExplore),
+  the paper's "contained in every majorising e-class", and Mathlib's `Maximal`. LMLExplore's
+  `Filter.IsMinimalCompleteClass ⊤` is equivalent to optimality (`Filter.isMinimalCompleteClass_iff`
+  and `IsCompleteClass.exists_eventuallyEq_of_isAdmissible`).
+- **Constraints** `Φ : 𝓧 → V`, `V` a finite-dimensional real inner product space, `H = meanNull Φ {0}`
+  (LMLExplore), `Φ` continuous, `H` nonempty; proper / minimal via `intrinsicInterior` / `interior`
+  of `convexHull ℝ (range Φ)`. "Finitely / properly constrained" quantify over constraints with
+  values in `EuclideanSpace ℝ (Fin m)`.
+- **Dual e-class** `{ofReal (1 - ⟪l, Φ⟫) | l ∈ Λ_Φ}`, `Λ_{Φ|S} = dualParams Φ S`.
+- **Supports** are Mathlib's `Measure.support`; the restriction `H_S` is a set of measures on the
+  subtype `S`. Loosely constrained hypotheses: `looseNull Φ Ψ` with slack constraints indexed by a
+  finite type.
+
+## What exists
+
+- **LMLExplore**: `meanNull`, `effectiveDomain`, `meanBets`, `affineEVar`,
+  `isAdmissible_affineEVar_singleton` (every bet of an equality constraint is maximal);
+  the Larsson–Ramdas–Ruf complete class for finitely many inequality constraints
+  (`EValues/ConstraintNull/CompleteClass.lean`, `Admissible.lean`: e-variables are quasi-surely
+  below a bet, the quasi-sure filter is the principal filter of a no-arbitrage set,
+  `meanNull_singleton_eq_constraintNull`); `Filter.IsCompleteClass`, `IsAdmissible`,
+  `IsMinimalCompleteClass` and [LRR26, Lemma 6.2] (`Filter.exists_isMinimalCompleteClass_iff`);
+  Ville's inequality and test supermartingales.
+- **Clerico2026Sequential** (not yet in LMLExplore): [Cle26b, Proposition 1], the e-variables of
+  `meanNull Φ S` are below an affine e-variable (`ForLMLExplore/EValues/MeanNull/CompleteClass.lean`).
+- **Mathlib**: `convexHull`, `intrinsicInterior`, Carathéodory (`convexHull_eq_union`), `Measure.support`,
+  `iIndepFun`.
+
+## Chapters and areas
+
+| Chapter | Area | Results |
+|---|---|---|
+| `general.tex` | A | Proposition 1, Lemma 1, Corollary 1, Lemmas 2, 3, Proposition 2 |
+| `constraints.tex` | B | Lemmas 4–9, 14, 15 |
+| `finite.tex` | C | Lemma 10, Proposition 4 |
+| `matching.tex` | D | Lemmas 11–13, Proposition 3 |
+| `optimality.tex` | E | Lemmas 16, 17, Corollary 2, Proposition 5, Theorem 1 |
+| `extensions.tex` | F | Lemma 18, Proposition 6 |
+| `library.tex` | — | Carathéodory-type facts on means and supports (Appendix B), for B |
+
+## Proof routes
+
+- **A.** Lemma 1 from LMLExplore's [LRR26, Lemma 6.2] for the filter `⊤`; Lemma 2 by compactness of
+  the e-variables in `[0, ∞)^𝓧`; Lemma 3 by a transfinite (or Zorn) construction with rational
+  witnesses; Proposition 2 as in Appendix A; Proposition 1 by Ville's inequality for the wealth.
+- **B.** Finitely supported members from Carathéodory in the convex hull of `Φ(𝓧)` (Lemma 5);
+  faces of the convex hull for the converse of Lemma 4; linear algebra for Lemmas 6, 7.
+- **C, D, E.** The paper's route: finite spaces through the vertices of the polytope `H`; matching
+  sets; compactness of `Λ_Φ` for a minimal constraint; a countable dense set and σ-compactness.
+- **Shortcut for E and F.** For a proper constraint every point is charged (Lemma 4), so the
+  quasi-sure filter of the null is `⊤`: LMLExplore's complete class
+  (`meanNull_singleton_eq_constraintNull` and `EValues/ConstraintNull/`) or [Cle26b, Proposition 1]
+  give the domination by a dual e-variable at every point, and Lemma 9 the maximality. The same
+  applies to Proposition 6, whose appendix proof only sketches the Lagrangian step: the loosely
+  constrained null is a constraint null with the inequality constraints `±Φ` and `-Ψ i`.
+
+## Dependencies
+
+A and B start in parallel. C needs A and B; D needs B and C; E needs B, C and D on the paper's
+route, or only B on the shortcut; F needs B, and E or the shortcut.

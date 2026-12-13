@@ -1,14 +1,14 @@
 {
-  "PAPERKEY": {
-    "uri": "",
+  "Cle24": {
+    "uri": "https://arxiv.org/abs/2412.21125",
     "citation": {
-      "id": "PAPERKEY",
+      "id": "Cle24",
       "type": "article",
-      "title": "<title of the paper>",
-      "author": [{"family": "<family name>", "given": "<given name>"}],
-      "issued": {"date-parts": [[2026]]}
+      "title": "Optimal e-value testing for properly constrained hypotheses",
+      "author": [{"family": "Clerico", "given": "Eugenio"}],
+      "issued": {"date-parts": [[2024]]}
     },
-    "identifiers": {},
-    "version": ""
+    "identifiers": {"arxiv": "2412.21125"},
+    "version": "v3"
   }
 }

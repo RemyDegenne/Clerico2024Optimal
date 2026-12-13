@@ -1,0 +1,98 @@
+\chapter{Properly constrained hypotheses}
+\label{chap:constraints}
+
+Area B. Sections 4, 5 and 8 of \cite{Cle24}.
+
+\begin{lemma}
+\label{lem:charged}
+\lean{Clerico2024Optimal.lemma_4}
+\leanok
+A finitely constrained hypothesis is properly constrained exactly when it charges every point; then every constraint is proper and the e-variables are bounded by a finite function \cite[Lemma 4]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:finite-support, lem:mean-hull}
+Lemma~\ref{lem:finite-support}; for the converse, the members are carried by the preimage of a face.
+\end{proof}
+
+\begin{lemma}
+\label{lem:finite-support}
+\lean{Clerico2024Optimal.lemma_5}
+\leanok
+Every point is in the support of a finitely supported member \cite[Lemma 5]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:mean-hull}
+Carathéodory in the relative interior of the convex hull of $\Phi(\mathcal X)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:minimal-indep}
+\lean{Clerico2024Optimal.lemma_6}
+\leanok
+A proper constraint is minimal exactly when its components are linearly independent \cite[Lemma 6]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+The affine span of the convex hull is the span of $\Phi(\mathcal X)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:minimal-exists}
+\lean{Clerico2024Optimal.lemma_7}
+\leanok
+Every properly constrained hypothesis has a minimal constraint \cite[Lemma 7]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:minimal-indep}
+Coordinates of $\Phi$ in a basis of its span.
+\end{proof}
+
+\begin{lemma}
+\label{lem:full-support}
+\lean{Clerico2024Optimal.lemma_8}
+\leanok
+A finitely constrained hypothesis is properly constrained exactly when a member has full support \cite[Lemma 8]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:finite-support, lem:charged}
+A countable mixture of finitely supported members charging a dense sequence.
+\end{proof}
+
+\begin{lemma}
+\label{lem:dual-maximal}
+\lean{Clerico2024Optimal.lemma_9}
+\leanok
+Every dual e-variable is maximal \cite[Lemma 9]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:charged}
+A member with an atom at $x$ under which the dual e-variable has mean $1$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:params-union}
+\lean{Clerico2024Optimal.lemma_14}
+\leanok
+$\bigcap_i \Lambda_{\Phi|S_i} = \Lambda_{\Phi|\bigcup_i S_i}$ \cite[Lemma 14]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+Definitions.
+\end{proof}
+
+\begin{lemma}
+\label{lem:params-closed}
+\lean{Clerico2024Optimal.lemma_15}
+\leanok
+$\Lambda_{\Phi|S}$ is closed \cite[Lemma 15]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+An intersection of closed half-spaces.
+\end{proof}
+

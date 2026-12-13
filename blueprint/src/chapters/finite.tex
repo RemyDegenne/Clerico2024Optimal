@@ -1,0 +1,29 @@
+\chapter{Finite sample spaces}
+\label{chap:finite}
+
+Area C. Section 6 of \cite{Cle24}.
+
+\begin{lemma}
+\label{lem:finite-span}
+\lean{Clerico2024Optimal.lemma_10}
+\leanok
+On a finite space, the span of a constraint is the orthogonal of the hypothesis \cite[Lemma 10]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:full-support, lem:mean-hull}
+A fully supported member is in the relative interior of the simplex; finite-dimensional orthogonality.
+\end{proof}
+
+\begin{proposition}
+\label{prp:finite-dual-opt}
+\lean{Clerico2024Optimal.proposition_4}
+\leanok
+On a finite space, the dual e-class is optimal \cite[Proposition 4]{Cle24}.
+\end{proposition}
+
+\begin{proof}
+\uses{lem:finite-opt, lem:max-opt, lem:dual-maximal, lem:finite-span, lem:charged}
+Vertices of the polytope $\mathcal H$; a maximal e-variable has mean $1$ under every member, so it lies in $1 + \operatorname{Span}\Phi$.
+\end{proof}
+
