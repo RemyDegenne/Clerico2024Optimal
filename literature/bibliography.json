@@ -26,5 +26,28 @@
     },
     "identifiers": {"arxiv": "2504.02974"},
     "version": "v5"
+  },
+  "Cle26b": {
+    "uri": "https://arxiv.org/abs/2606.06769",
+    "citation": {
+      "id": "Cle26b",
+      "type": "article",
+      "title": "Sequential testing of conditionally constrained hypotheses",
+      "author": [{"family": "Clerico", "given": "Eugenio"}],
+      "issued": {"date-parts": [[2026]]}
+    },
+    "identifiers": {"arxiv": "2606.06769"},
+    "version": "v2"
+  },
+  "Roc70": {
+    "uri": "https://doi.org/10.1515/9781400873173",
+    "citation": {
+      "id": "Roc70",
+      "type": "book",
+      "title": "Convex Analysis",
+      "author": [{"family": "Rockafellar", "given": "R. Tyrrell"}],
+      "publisher": "Princeton University Press",
+      "issued": {"date-parts": [[1970]]}
+    }
   }
 }

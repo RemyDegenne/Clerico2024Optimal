@@ -61,7 +61,7 @@ Written 2026-12-13, on LMLExplore `fa6a0a4`.
 | `matching.tex` | D | Lemmas 11–13, Proposition 3 |
 | `optimality.tex` | E | Lemmas 16, 17, Corollary 2, Proposition 5, Theorem 1 |
 | `extensions.tex` | F | Lemma 18, Proposition 6 |
-| `library.tex` | — | Carathéodory-type facts on means and supports (Appendix B), for B |
+| `library.tex` | — | Means and convex hulls, one-sided polars, points charged by the null of a mean, members that dominate countably many members (R8, R11–R13) |
 
 ## Proof routes
 
@@ -73,8 +73,14 @@ Written 2026-12-13, on LMLExplore `fa6a0a4`.
   Lemma 3; Proposition 2 from a library-shaped null whose only admissible e-variable is `1`. When
   every point is charged, `exists_isOptimalEClass_iff` (`Cle2024/Lemma1.lean`) passes between the
   optimal e-class and the minimal complete class for the quasi-sure order.
-- **B.** Finitely supported members from Carathéodory in the convex hull of `Φ(𝓧)` (Lemma 5);
-  faces of the convex hull for the converse of Lemma 4; linear algebra for Lemmas 6, 7.
+- **B.** (Proved 2026-12-13.) A point `x` is charged by a member of mean `m` exactly when `m` is in an
+  open segment from `Φ x` to a point of the convex hull of `Φ(𝓧)`. This gives Lemma 5, and Lemma 4
+  in the form used everywhere, `IsConstraint.isProperConstraint_iff`: a constraint is proper exactly
+  when `effectiveDomain H = univ` (`Cle2024/Constraint.lean`). A supporting functional for Lemma 6,
+  an orthonormal basis of the span for Lemma 7, a member that charges a countable basis and the
+  closedness of the charged set for Lemma 8, LMLExplore's `isAdmissible_affineEVar_singleton` for
+  Lemma 9, and one-sided polars for Lemmas 14, 15 (`dualParams_eq_oneSidedPolar`, which also gives
+  the compactness in Lemma 16 through `isCompact_oneSidedPolar_innerₗ_iff`).
 - **C, D, E.** The paper's route: finite spaces through the vertices of the polytope `H`; matching
   sets; compactness of `Λ_Φ` for a minimal constraint; a countable dense set and σ-compactness.
 - **Shortcut for E and F.** For a proper constraint every point is charged (Lemma 4), so the

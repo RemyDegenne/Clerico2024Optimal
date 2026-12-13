@@ -16,13 +16,13 @@ Paper: RemyDegenne/Clerico2024Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps 
 | R8 | The means of a statistic are the points of the convex hull of its range | exists | `MeasureTheory.mem_convexHull_range_iff` | – | |
 | R9 | Relative interior of a convex set and proper separation in finite dimension | exists | `Convex.notMem_intrinsicInterior_iff` | – | |
 | R10 | Support of a measure: full mass, finite sums, images | exists | `MeasureTheory.Measure.support_map_eq_closure_image` | – | |
-| R11 | One-sided polar of a set, compact exactly when the origin is interior to the convex hull | staged | S1 | todo | `ForLMLExplore/Analysis/Convex/Polar.lean` |
-| R12 | The null of a mean charges every point exactly when the mean set meets the relative interior of the convex hull of the values | staged | S2 | todo | `ForLMLExplore/EValues/MeanNull/EffectiveDomain.lean` |
-| R13 | Countably many sets charged by a constraint null are charged by a single member | staged | S3 | todo | `ForLMLExplore/EValues/ConstraintNull/CountableMixture.lean` |
+| R11 | One-sided polar of a set, compact exactly when the origin is interior to the convex hull | staged | S1 | proved | `ForLMLExplore/Analysis/Convex/Polar.lean` |
+| R12 | The null of a mean charges every point exactly when the mean set meets the relative interior of the convex hull of the values | staged | S2 | proved | `ForLMLExplore/EValues/MeanNull/EffectiveDomain.lean` |
+| R13 | Countably many sets charged by a constraint null are charged by a single member | staged | S3 | proved | `ForLMLExplore/EValues/ConstraintNull/CountableMixture.lean` |
 | R14 | The functions of mean zero under every member of an equality-constraint null are the combinations of the constraints | staged | S4 | todo | `ForLMLExplore/EValues/MeanNull/MeanZero.lean` |
 | R15 | A null that charges every point and has no minimal complete class of e-variables | staged | S5 | proved | `ForLMLExplore/EValues/Examples/NoMinimalCompleteClass.lean` |
 | R16 | Majorising and optimal e-classes of finite e-variables, the testing game, finite and countable spaces (§§2–3) | paper | | proved | `Cle2024/Defs.lean`, `Cle2024/Proposition1.lean`, `Cle2024/Lemma1.lean`, `Cle2024/Corollary1.lean`, `Cle2024/Lemma2.lean`, `Cle2024/Lemma3.lean`, `Cle2024/Proposition2.lean` |
-| R17 | Proper and minimal constraints, and the dual e-class (§§4–5) | paper | | todo | `Cle2024/Lemma4.lean`, `Cle2024/Lemma5.lean`, `Cle2024/Lemma6.lean`, `Cle2024/Lemma7.lean`, `Cle2024/Lemma8.lean`, `Cle2024/Lemma9.lean`, `Cle2024/Lemma14.lean`, `Cle2024/Lemma15.lean` |
+| R17 | Proper and minimal constraints, and the dual e-class (§§4–5) | paper | | proved | `Cle2024/Constraint.lean`, `Cle2024/Lemma4.lean`, `Cle2024/Lemma5.lean`, `Cle2024/Lemma6.lean`, `Cle2024/Lemma7.lean`, `Cle2024/Lemma8.lean`, `Cle2024/Lemma9.lean`, `Cle2024/Lemma14.lean`, `Cle2024/Lemma15.lean` |
 | R18 | Finite spaces, compatible and matching sets, and the span of a constraint (§§6–7) | paper | | todo | `Cle2024/Lemma10.lean`, `Cle2024/Proposition4.lean`, `Cle2024/Lemma11.lean`, `Cle2024/Lemma12.lean`, `Cle2024/Lemma13.lean`, `Cle2024/Proposition3.lean` |
 | R19 | Compact parameter sets and optimality of the dual e-class (§8) | paper | | todo | `Cle2024/Lemma16.lean`, `Cle2024/Corollary2.lean`, `Cle2024/Lemma17.lean`, `Cle2024/Proposition5.lean`, `Cle2024/Theorem1.lean` |
 | R20 | Union of the supports, and loosely constrained hypotheses (§9) | paper | | todo | `Cle2024/Lemma18.lean`, `Cle2024/Proposition6.lean` |
@@ -54,15 +54,20 @@ Paper: RemyDegenne/Clerico2024Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps 
 - R11: Mathlib's `LinearMap.polar` and Tau Ceti's bipolar theorem are for the absolute polar,
   `‖l y‖ ≤ 1`. `dualParams Φ S` is the one-sided polar of `Φ '' S`, so this gives Lemmas 14 and 15
   and the compactness in Lemma 16. The equivalence needs a nonempty set: in dimension `0` the polar
-  of `∅` is compact.
-- R12: LMLExplore pull request #920 proves two steps, a finitely supported member charging each point
-  of the effective domain and, for a convex `S`, a member with its mean in the relative interior of
-  the convex hull of the values on the effective domain. What remains is the equivalence, a short
-  corollary. It needs a nonempty space.
+  of `∅` is compact. `LinearMap.oneSidedPolar B s` is defined for a pairing `B`, as Mathlib's
+  `LinearMap.polar`; the theorems are for the pairing of a space with its dual and for the inner
+  product. The file also has the supporting functional of a convex set with empty interior
+  (`Convex.exists_ne_zero_forall_le_of_notMem_interior`), which Lemma 6 uses.
+- R12: LMLExplore pull request #920 has the mean in the relative interior, under the same name
+  (`exists_mem_meanNull_integral_mem_intrinsicInterior`), and the finitely supported members, as
+  `exists_sum_smul_dirac_mem_meanNull_of_mem_effectiveDomain`: once it is merged, port only the rest.
+  Here the finitely supported members and the description by the smallest face come from a pointwise
+  one (`mem_effectiveDomain_meanNull_iff`), for any set `S`. The mean in the relative interior and the
+  equivalence need `S` convex, and the equivalence a nonempty space.
 - R13: LMLExplore has the case of finitely many sets and any convex null
   (`Convex.exists_mem_forall_measure_ne_zero`). A constraint null is not σ-convex, so the weights of
-  the mixture must be small enough to integrate the constraints. Lemma 8 uses it with a dense
-  sequence.
+  the mixture must be small enough to integrate the constraints. Lemma 8 uses it with a
+  countable basis. No measurability of the sets or of the constraints is needed.
 - R14: from `forall_integral_nonpos_iff_exists_ae_le` for `f` and `-f`, and the absence of arbitrage
   on the effective domain. Lemma 10 and Proposition 3 are corollaries, with no finite matching sets.
 - R15: the null of Proposition 2, the laws with mass at least `1 / 2` at `0` and the uniform law, has
@@ -71,7 +76,7 @@ Paper: RemyDegenne/Clerico2024Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps 
   Proved for any probability measure that charges no point in place of the uniform law, and for the
   larger nulls with the same e-variables, which include that of Proposition 2. Its blueprint
   environments are in `examples.tex`, not `library.tex`.
-- R11, R12, R13, R14, R15: the blueprint has no environment for them yet. The round that proves one
+- R14: the blueprint has no environment for it yet. The round that proves it
   adds it to `library.tex`, and updates the `\uses` and the proofs of the results that it shortens.
 
 ## Proposed targets

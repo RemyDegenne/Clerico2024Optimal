@@ -11,8 +11,9 @@ A finitely constrained hypothesis is properly constrained exactly when it charge
 \end{lemma}
 
 \begin{proof}
-\uses{lem:finite-support, lem:mean-hull}
-Lemma~\ref{lem:finite-support}; for the converse, the members are carried by the preimage of a face.
+\leanok
+\uses{lem:mean-effective-domain}
+Lemma~\ref{lem:mean-effective-domain} for the set of means $\{0\}$: a constraint is proper exactly when its hypothesis charges every point, a condition on the hypothesis alone. A constraint with values in any finite-dimensional inner product space is read in an orthonormal basis, which preserves properness. If a member $P_x$ charges $x$, every e-variable is at most $A(x) = 1 / P_x(\{x\})$ at $x$.
 \end{proof}
 
 \begin{lemma}
@@ -23,8 +24,9 @@ Every point is in the support of a finitely supported member \cite[Lemma 5]{Cle2
 \end{lemma}
 
 \begin{proof}
-\uses{lem:mean-hull}
-Carathéodory in the relative interior of the convex hull of $\Phi(\mathcal X)$.
+\leanok
+\uses{lem:charged, lem:mean-finite-support}
+Every point is charged by Lemma~\ref{lem:charged}, hence by a finitely supported member by Lemma~\ref{lem:mean-finite-support}.
 \end{proof}
 
 \begin{lemma}
@@ -35,7 +37,9 @@ A proper constraint is minimal exactly when its components are linearly independ
 \end{lemma}
 
 \begin{proof}
-The affine span of the convex hull is the span of $\Phi(\mathcal X)$.
+\leanok
+\uses{lem:supporting-functional}
+If $0$ is interior to the convex hull and $\ip{l}{\Phi} = 0$, the convex hull contains $\eps l$ for some $\eps > 0$ and is orthogonal to $l$, so $l = 0$. Otherwise Lemma~\ref{lem:supporting-functional} gives $l \ne 0$ with $\ip{l}{\cdot} \le 0$ on the convex hull; as $0$ is in its relative interior, $\ip{l}{\cdot}$ vanishes on it, hence $\ip{l}{\Phi} = 0$.
 \end{proof}
 
 \begin{lemma}
@@ -46,8 +50,9 @@ Every properly constrained hypothesis has a minimal constraint \cite[Lemma 7]{Cl
 \end{lemma}
 
 \begin{proof}
+\leanok
 \uses{lem:minimal-indep}
-Coordinates of $\Phi$ in a basis of its span.
+Coordinates of $\Phi$ in an orthonormal basis of the span of its values: they form a proper constraint with linearly independent components.
 \end{proof}
 
 \begin{lemma}
@@ -58,8 +63,9 @@ A finitely constrained hypothesis is properly constrained exactly when a member 
 \end{lemma}
 
 \begin{proof}
-\uses{lem:finite-support, lem:charged}
-A countable mixture of finitely supported members charging a dense sequence.
+\leanok
+\uses{lem:charged, lem:mean-full-support}
+By Lemma~\ref{lem:mean-full-support}, a member has full support exactly when the charged points are dense. They are the preimage of an affine subspace under $\Phi$, which is continuous, so they form a closed set, and they are dense exactly when they are all the points. Lemma~\ref{lem:charged} concludes.
 \end{proof}
 
 \begin{lemma}
@@ -70,8 +76,9 @@ Every dual e-variable is maximal \cite[Lemma 9]{Cle24}.
 \end{lemma}
 
 \begin{proof}
+\leanok
 \uses{lem:charged}
-A member with an atom at $x$ under which the dual e-variable has mean $1$.
+Every point $x$ is charged by a member, and the dual e-variable has mean $1$ under it, so no e-variable above it is larger at $x$.
 \end{proof}
 
 \begin{lemma}
@@ -82,7 +89,9 @@ $\bigcap_i \Lambda_{\Phi|S_i} = \Lambda_{\Phi|\bigcup_i S_i}$ \cite[Lemma 14]{Cl
 \end{lemma}
 
 \begin{proof}
-Definitions.
+\leanok
+\uses{lem:polar-basic}
+$\Lambda_{\Phi|S}$ is the one-sided polar of $\Phi(S)$.
 \end{proof}
 
 \begin{lemma}
@@ -93,6 +102,8 @@ $\Lambda_{\Phi|S}$ is closed \cite[Lemma 15]{Cle24}.
 \end{lemma}
 
 \begin{proof}
-An intersection of closed half-spaces.
+\leanok
+\uses{lem:polar-basic}
+$\Lambda_{\Phi|S}$ is the one-sided polar of $\Phi(S)$.
 \end{proof}
 

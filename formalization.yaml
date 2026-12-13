@@ -55,7 +55,9 @@ status:
     Phase 2, area A (2026-12-13): Proposition 1, Lemmas 1-3, Corollary 1 and Proposition 2 proved,
     with the library-shaped null without a minimal complete class of e-variables
     (ForLMLExplore/EValues/Examples/NoMinimalCompleteClass.lean).
-  sorry_count: 21
+    Phase 2, area B (2026-12-13): properly constrained hypotheses (Lemmas 4-9, 14, 15) proved, with the
+    library prerequisites R11-R13 of PAPER_ROADMAP.md.
+  sorry_count: 13
   sorry_in_definitions: 0
 
 automation:
@@ -127,31 +129,31 @@ alignment:
     - source: "lem:charged — Lemma 4"
       lean: "Clerico2024Optimal.lemma_4"
       module: "Clerico2024Optimal.Cle2024.Lemma4"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "A metric space in place of a closed subset of R^n."
     - source: "lem:finite-support — Lemma 5"
       lean: "Clerico2024Optimal.lemma_5"
       module: "Clerico2024Optimal.Cle2024.Lemma5"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "A metric space in place of a closed subset of R^n."
     - source: "lem:minimal-indep — Lemma 6"
       lean: "Clerico2024Optimal.lemma_6"
       module: "Clerico2024Optimal.Cle2024.Lemma6"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "Linear independence of the components as injectivity of l -> <l, Phi>; any topological space."
     - source: "lem:minimal-exists — Lemma 7"
       lean: "Clerico2024Optimal.lemma_7"
       module: "Clerico2024Optimal.Cle2024.Lemma7"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "Any topological space."
     - source: "lem:full-support — Lemma 8"
       lean: "Clerico2024Optimal.lemma_8"
       module: "Clerico2024Optimal.Cle2024.Lemma8"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "A proper metric space with its Borel sigma-algebra in place of a closed subset of R^n, and constraints in a finite-dimensional inner product space."
     - source: "prp:span — Proposition 3"
@@ -169,7 +171,7 @@ alignment:
     - source: "lem:dual-maximal — Lemma 9"
       lean: "Clerico2024Optimal.lemma_9"
       module: "Clerico2024Optimal.Cle2024.Lemma9"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "A metric space in place of a closed subset of R^n."
     - source: "lem:finite-span — Lemma 10"
@@ -205,13 +207,13 @@ alignment:
     - source: "lem:params-union — Lemma 14"
       lean: "Clerico2024Optimal.lemma_14"
       module: "Clerico2024Optimal.Cle2024.Lemma14"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "Any family of sets, not only sequences."
     - source: "lem:params-closed — Lemma 15"
       lean: "Clerico2024Optimal.lemma_15"
       module: "Clerico2024Optimal.Cle2024.Lemma15"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "No continuity of Phi."
     - source: "lem:min-compact — Lemma 16"

@@ -6,6 +6,8 @@ Authors: Remy Degenne
 module
 
 public import Clerico2024Optimal.Cle2024.Defs
+import Clerico2024Optimal.Cle2024.Constraint
+import Clerico2024Optimal.ForLMLExplore.EValues.ConstraintNull.CountableMixture
 
 /-!
 # Lemma 8: a fully supported member
@@ -33,6 +35,16 @@ variable {𝓧 V : Type*} [MetricSpace 𝓧] [ProperSpace 𝓧] [MeasurableSpace
 /-- **Properly constrained hypotheses have a fully supported member** [Cle24, Lemma 8]. -/
 theorem lemma_8 (hΦ : IsConstraint H Φ) :
     IsProperlyConstrained H ↔ ∃ P ∈ H, P.support = univ := by
-  sorry
+  borelize V
+  have := hΦ.nonempty
+  have hm := hΦ.1.measurable
+  rw [hΦ.isProperlyConstrained_iff, hΦ.2.2,
+    exists_mem_meanNull_support_eq_univ_iff hm (convex_singleton 0)]
+  refine ⟨fun h ↦ h ▸ dense_univ, fun h ↦ ?_⟩
+  -- the points charged by `H` form a closed set, the preimage of an affine subspace
+  have hclosed : IsClosed (effectiveDomain (meanNull Φ {0})) := by
+    rw [← preimage_meanSpan hm (convex_singleton 0)]
+    exact (AffineSubspace.isClosed_of_finiteDimensional _).preimage hΦ.1
+  exact hclosed.closure_eq ▸ h.closure_eq
 
 end Clerico2024Optimal

@@ -1,14 +1,189 @@
 \chapter{Library prerequisites}
 \label{chap:library}
 
-Facts of convex analysis from Appendix B of \cite{Cle24}, for area B.
+Facts of convex analysis, and on the nulls of means and of constraints, with no object of \cite{Cle24}.
+
+\section{Means and convex hulls}
 
 \begin{lemma}
 \label{lem:mean-hull}
-A probability measure under which $\Phi$ is integrable has its mean in the convex hull of the image of its support; conversely, every point of the convex hull of $\Phi(S)$ is the mean of a measure with finite support in $S$ (Carathéodory) \cite[Lemma 21, Corollary 3, Lemmas 23--25]{Cle24}.
+\lean{Convex.integral_mem_of_finiteDimensional, MeasureTheory.mem_convexHull_range_iff}
+\leanok
+Let $\Phi$ take its values in a finite-dimensional space. If $\Phi$ is integrable under a probability measure and almost surely in a convex set, closed or not, its mean is in this set. If $\Phi$ is strongly measurable, the means of $\Phi$ under the probability measures that integrate it are the points of the convex hull of its range \cite[Lemma 21, Corollary 3, Lemmas 23--25]{Cle24}.
 \end{lemma}
 
 \begin{proof}
-Carathéodory's theorem and separation in finite dimension.
+\leanok
+In LMLExplore. Separation in finite dimension, and finitely supported measures for the converse.
 \end{proof}
 
+\begin{lemma}
+\label{lem:supporting-functional}
+\lean{Convex.exists_ne_zero_forall_le_of_notMem_interior}
+\leanok
+In finite dimension, a point $x$ that is not interior to a nonempty convex set $C$ has a nonzero supporting functional: some $f \ne 0$ with $f \le f(x)$ on $C$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Separation from the interior of $C$ when it is not empty. Otherwise $C$ lies in a hyperplane $f = c$, and $f$ or $-f$ is the functional.
+\end{proof}
+
+\section{One-sided polars}
+
+\begin{definition}
+\label{def:polar}
+\lean{LinearMap.oneSidedPolar}
+\leanok
+The one-sided polar of a set $A$ for a pairing $B$ of real vector spaces is $A^\circ = \{y \mid \forall x \in A,\ B(x, y) \le 1\}$.
+\end{definition}
+
+\begin{lemma}
+\label{lem:polar-basic}
+\lean{LinearMap.oneSidedPolar_iUnion, LinearMap.convex_oneSidedPolar, LinearMap.isClosed_oneSidedPolar, LinearMap.oneSidedPolar_convexHull, LinearMap.oneSidedPolar_closure, LinearMap.oneSidedPolar_insert_zero, LinearMap.oneSidedPolar_eq_polar, LinearMap.oneSidedPolar_eq_of_smul_mem}
+\leanok
+\uses{def:polar}
+The one-sided polar is convex, and closed for every topology that makes the maps $B(x, \cdot)$ continuous. The polar of a union is the intersection of the polars. A set, its convex hull, its closure and its union with $\{0\}$ have the same polar. The polar of a symmetric set is its absolute polar, and the polar of a cone is its polar cone.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The polar is an intersection of closed half-spaces.
+\end{proof}
+
+\begin{theorem}
+\label{thm:bipolar}
+\lean{oneSidedPolar_oneSidedPolar_topDualPairing, oneSidedPolar_oneSidedPolar_innerₗ}
+\leanok
+\uses{def:polar}
+In a locally convex space, and in a Hilbert space, the one-sided bipolar of $A$ is the closed convex hull of $A \cup \{0\}$.
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{lem:polar-basic}
+Strict separation of a point from the closed convex hull.
+\end{proof}
+
+\begin{lemma}
+\label{lem:polar-compact}
+\lean{isCompact_oneSidedPolar_topDualPairing_iff, isCompact_oneSidedPolar_innerₗ_iff, isBounded_oneSidedPolar_topDualPairing, isBounded_oneSidedPolar_innerₗ}
+\leanok
+\uses{def:polar}
+The polar of $A$ is bounded when $0$ is interior to the closed convex hull of $A$. In finite dimension, the polar of a nonempty $A$ is compact exactly when $0$ is interior to the convex hull of $A$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:polar-basic, lem:supporting-functional}
+The polar of a ball is bounded. Conversely, the polar contains the nonnegative multiples of a supporting functional at $0$.
+\end{proof}
+
+\section{The points charged by the null of a mean}
+
+Let $\Phi$ be a measurable function with values in a finite-dimensional real normed space, $C$ the convex hull of its range, and $S$ a set of means. The null of a mean in $S$ is the set of the probability measures under which $\Phi$ is integrable with mean in $S$.
+
+\begin{lemma}
+\label{lem:mean-effective-point}
+\lean{ProbabilityTheory.mem_effectiveDomain_meanNull_iff}
+\leanok
+A member of the null of a mean in $S$ charges $x$ exactly when some $m \in S$ lies in an open segment from $\Phi(x)$ to a point of $C$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:mean-hull}
+A law whose mean is $m$ is carried by the smallest face of $C$ that contains $m$. Conversely, mix a Dirac mass at $x$ with a finitely supported law.
+\end{proof}
+
+\begin{lemma}
+\label{lem:mean-finite-support}
+\lean{ProbabilityTheory.exists_sum_smul_dirac_mem_meanNull}
+\leanok
+Every point that the null of a mean in $S$ charges is charged by a finitely supported member \cite[Lemma 5]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:mean-effective-point}
+The mixture in the proof of Lemma~\ref{lem:mean-effective-point}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:mean-face}
+\lean{ProbabilityTheory.effectiveDomain_meanNull_eq_preimage_sInter}
+\leanok
+The points charged by the null of a mean in $S$ are the preimage under $\Phi$ of the smallest face of $C$ that contains $S \cap C$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:mean-effective-point}
+The union of the smallest faces of the points of $S \cap C$ is an extreme subset of $C$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:mean-effective-domain}
+\lean{ProbabilityTheory.effectiveDomain_meanNull_eq_univ_iff, ProbabilityTheory.exists_mem_meanNull_integral_mem_intrinsicInterior}
+\leanok
+On a nonempty space, for $S$ convex, closed or not, the null of a mean in $S$ charges every point exactly when $S$ meets the relative interior of $C$ \cite[Lemma 4]{Cle24}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:mean-effective-point, lem:mean-hull}
+If every point is charged, one member charges finitely many points whose values have a point of the relative interior in their affine span; if its mean were not in the relative interior, a functional properly separating it from $C$ would be constant at these values, hence on $C$. The converse is Lemma~\ref{lem:mean-effective-point}.
+\end{proof}
+
+\section{Members that dominate countably many members}
+
+\begin{lemma}
+\label{lem:integrable-mixture}
+\lean{ProbabilityTheory.exists_pos_tsum_eq_one_forall_integrable}
+\leanok
+For countably many functions, each integrable under every measure of a sequence of probability measures, some mixture of these measures with positive weights integrates every function.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Take the weight of the $n$-th measure small with respect to its integrals of the first $n$ functions.
+\end{proof}
+
+\begin{lemma}
+\label{lem:dominating-member}
+\lean{ProbabilityTheory.exists_mem_constraintNull_forall_absolutelyContinuous, ProbabilityTheory.exists_mem_meanNull_forall_absolutelyContinuous, ProbabilityTheory.exists_mem_constraintNull_forall_measure_ne_zero, ProbabilityTheory.exists_mem_meanNull_forall_measure_ne_zero}
+\leanok
+For the null generated by countably many constraints, and for the null of a mean in a convex set, closed or not, countably many members are dominated by one member. So if each set of a countable family is charged by some member, one member charges all of them.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:integrable-mixture, lem:mean-hull}
+The mixture of Lemma~\ref{lem:integrable-mixture}. Its mean is an average of means in the convex set.
+\end{proof}
+
+\begin{lemma}
+\label{lem:mean-full-support}
+\lean{ProbabilityTheory.exists_mem_meanNull_support_eq_univ_iff, ProbabilityTheory.exists_mem_constraintNull_support_eq_univ}
+\leanok
+On a nonempty second-countable space, the null of a mean in a convex set has a member of full support exactly when the points that it charges are dense \cite[Lemma 8]{Cle24}. For the null generated by countably many constraints, if it is not empty, density is sufficient.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:dominating-member}
+A member that charges every set of a countable basis. Conversely, every member is carried by the charged points.
+\end{proof}
+
+\begin{lemma}
+\label{lem:reference-member}
+\lean{ProbabilityTheory.exists_mem_constraintNull_quasiSure_eq_ae, ProbabilityTheory.exists_mem_meanNull_quasiSure_eq_ae}
+\leanok
+If one of the nulls of Lemma~\ref{lem:dominating-member} is not empty and is dominated by an s-finite measure, the sets that all its members give mass $0$ are the null sets of one member.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:dominating-member}
+By the Halmos--Savage lemma, a countable mixture dominates the null, and one member dominates this mixture.
+\end{proof}

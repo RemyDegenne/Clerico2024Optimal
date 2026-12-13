@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import Clerico2024Optimal.Cle2024.Defs
+import Clerico2024Optimal.Cle2024.Constraint
 
 /-!
 # Lemma 14: the parameter sets of a union
@@ -31,6 +32,6 @@ variable {𝓧 V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 /-- **The parameter set of a union is the intersection** [Cle24, Lemma 14]. -/
 theorem lemma_14 {ι : Type*} (Φ : 𝓧 → V) (S : ι → Set 𝓧) :
     ⋂ i, dualParams Φ (S i) = dualParams Φ (⋃ i, S i) := by
-  sorry
+  simp only [dualParams_eq_oneSidedPolar, image_iUnion, LinearMap.oneSidedPolar_iUnion]
 
 end Clerico2024Optimal

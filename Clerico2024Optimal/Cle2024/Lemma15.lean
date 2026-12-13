@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import Clerico2024Optimal.Cle2024.Defs
+import Clerico2024Optimal.Cle2024.Constraint
 
 /-!
 # Lemma 15: the parameter sets are closed
@@ -30,6 +31,7 @@ variable {𝓧 V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-- **The parameter sets are closed** [Cle24, Lemma 15]. -/
 theorem lemma_15 (Φ : 𝓧 → V) (S : Set 𝓧) : IsClosed (dualParams Φ S) := by
-  sorry
+  rw [dualParams_eq_oneSidedPolar]
+  exact LinearMap.isClosed_oneSidedPolar _ fun x _ ↦ (innerSL ℝ x).continuous
 
 end Clerico2024Optimal
