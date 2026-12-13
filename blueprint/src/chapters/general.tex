@@ -11,7 +11,20 @@ In the testing game with independent draws from a member of $\mathcal H$, the cu
 \end{proposition}
 
 \begin{proof}
-Ville's inequality for the wealth, a nonnegative supermartingale.
+\leanok
+The law of independent draws from a member of $\mathcal H$ belongs to the sequential null of $\mathcal H$, for which the wealth $\prod_{t \le T} E_t(X_t)$ is a test supermartingale. Ville's inequality bounds by $\delta$ the probability that it ever reaches $1/\delta$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:opt-minimal-class}
+\lean{Clerico2024Optimal.isOptimalEClass_iff_isMinimalCompleteClass, Clerico2024Optimal.isMaximalEVar_iff_isAdmissible, Clerico2024Optimal.finiteEVars_eq_of_effectiveDomain_eq_univ, Clerico2024Optimal.exists_isOptimalEClass_iff}
+\leanok
+The optimal e-class is the minimal complete class of the e-variables for the pointwise order, and the maximal e-variables are the admissible ones. If $\mathcal H$ charges every point, an optimal e-class exists exactly when the $[0,\infty]$-valued e-variables have a minimal complete class for the quasi-sure order.
+\end{lemma}
+
+\begin{proof}
+\leanok
+A class $\mathcal C$ contained in every majorising e-class is not majorising once a member is removed. Conversely, the members of a minimal complete class are admissible, and every majorising e-class contains the admissible e-variables \cite[Lemma 6.2]{LRR26}. If every point is charged, quasi-sure properties hold everywhere, and the e-variables are finite everywhere.
 \end{proof}
 
 \begin{lemma}
@@ -22,7 +35,9 @@ Majorising e-classes contain the maximal e-variables; an optimal e-class exists 
 \end{lemma}
 
 \begin{proof}
-The pointwise order; \cite[Lemma 6.2]{LRR26} for the filter $\top$.
+\uses{lem:opt-minimal-class}
+\leanok
+The minimal complete class lemma \cite[Lemma 6.2]{LRR26} for the pointwise order, with Lemma~\ref{lem:opt-minimal-class}.
 \end{proof}
 
 \begin{corollary}
@@ -34,7 +49,8 @@ A point charged by no member excludes an optimal e-class \cite[Corollary 1]{Cle2
 
 \begin{proof}
 \uses{lem:max-opt}
-$E + \mathbf 1_{x_0}$ is an e-variable strictly above $E$.
+\leanok
+For every e-variable $E$, $E + \mathbf 1_{x_0}$ is an e-variable strictly above $E$, so there is no maximal e-variable. An optimal e-class would be empty, and it dominates the e-variable $0$.
 \end{proof}
 
 \begin{lemma}
@@ -45,8 +61,9 @@ On a finite space whose points are all charged, the optimal e-class exists \cite
 \end{lemma}
 
 \begin{proof}
-\uses{lem:max-opt}
-Compactness of the e-variables in $\mathbb R^d$ and successive maximization.
+\uses{lem:countable-opt}
+\leanok
+A case of Lemma~\ref{lem:countable-opt}. The paper's proof uses the compactness of the set of the e-variables in $\mathbb R^d$ and successive maximization.
 \end{proof}
 
 \begin{lemma}
@@ -57,8 +74,9 @@ On a countable space whose points are all charged, the optimal e-class exists \c
 \end{lemma}
 
 \begin{proof}
-\uses{lem:max-opt}
-A transfinite increasing family with rational witnesses at its jumps.
+\uses{lem:opt-minimal-class}
+\leanok
+The counting measure dominates $\mathcal H$, and the e-variables of a dominated null have a minimal complete class \cite[Theorem 6.3]{LRR26}; Lemma~\ref{lem:opt-minimal-class} concludes. The paper's proof is a transfinite increasing family with rational witnesses at its jumps.
 \end{proof}
 
 \begin{proposition}
@@ -69,7 +87,8 @@ A hypothesis on $[0,1]$ charging every point with no optimal e-class \cite[Propo
 \end{proposition}
 
 \begin{proof}
-\uses{lem:max-opt}
-No e-variable with $E(1) = 2$ is maximal \cite[Appendix A]{Cle24}.
+\uses{lem:opt-minimal-class, prp:no-minimal-class}
+\leanok
+The hypothesis contains the null $\mathcal H_0(0, U_{[0,1]})$ of Definition~\ref{def:half-dirac}, and Proposition~\ref{prp:no-minimal-class} applies to it: the constant $1$ is the only maximal e-variable. The paper shows that no e-variable with $E(1) = 2$ is maximal \cite[Appendix A]{Cle24}.
 \end{proof}
 

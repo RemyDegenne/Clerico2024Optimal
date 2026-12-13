@@ -8,6 +8,10 @@ module
 public import Clerico2024Optimal.Cle2024.Defs
 public import Mathlib.Probability.Independence.Basic
 
+import LMLExplore.EValues.TestSupermartingale.SequentialNull
+import LMLExplore.Probability.Martingale.ExactVille
+import LMLExplore.Probability.Process.Filtration
+
 /-!
 # Proposition 1: validity of the testing game
 
@@ -42,6 +46,24 @@ theorem proposition_1 {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} 
     (hEm : ∀ t, Measurable fun p : (Fin t → 𝓧) × 𝓧 ↦ E t p.1 p.2) (hE : ∀ t s, IsEVar (E t s) H)
     (δ : ℝ≥0∞) :
     1 - δ ≤ μ {ω | ∀ T, ∏ t ∈ Finset.range T, E t (fun i ↦ X i ω) (X t ω) ≤ δ⁻¹} := by
-  sorry
+  -- the law of independent draws belongs to the sequential null, for which the wealth is a test
+  -- supermartingale
+  let ℱ := Filtration.naturalLT X hX
+  have hμ : μ ∈ sequentialNull (fun _ _ ↦ H) X ℱ :=
+    mem_sequentialNull_of_indep (fun t ↦ (hX t).aemeasurable) (Filtration.indep_naturalLT hX hind)
+      fun t ↦ .of_forall fun _ ↦ (hlaw t).symm ▸ hP
+  have hpast (t : ℕ) : Measurable[ℱ t] fun ω (i : Fin t) ↦ X i ω :=
+    letI := ℱ t; .of_eval fun i ↦ Filtration.measurable_naturalLT hX i.isLt
+  have hM := isTestSupermartingale_prod_sequentialNull (ℱ := ℱ)
+    (r := fun t ω ↦ E t fun i ↦ X i ω) (fun t ↦ Filtration.measurable_naturalLT hX t.lt_succ_self)
+    (fun t ↦ (hEm t).comp (((hpast t).comp measurable_fst).prodMk measurable_snd))
+    fun t ω ↦ hE t _
+  -- Ville's inequality
+  rw [tsub_le_iff_right, ← measure_univ (μ := μ)]
+  refine (measure_mono fun ω _ ↦ ?_).trans
+    ((measure_union_le _ _).trans (add_le_add le_rfl (hM.measure_exists_inv_le_le hμ δ)))
+  rcases em (∃ T, δ⁻¹ ≤ ∏ t ∈ Finset.range T, E t (fun i ↦ X i ω) (X t ω)) with h | h
+  · exact .inr h
+  · exact .inl fun T ↦ (not_le.1 fun hT ↦ h ⟨T, hT⟩).le
 
 end Clerico2024Optimal

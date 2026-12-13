@@ -20,8 +20,8 @@ Paper: RemyDegenne/Clerico2024Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps 
 | R12 | The null of a mean charges every point exactly when the mean set meets the relative interior of the convex hull of the values | staged | S2 | todo | `ForLMLExplore/EValues/MeanNull/EffectiveDomain.lean` |
 | R13 | Countably many sets charged by a constraint null are charged by a single member | staged | S3 | todo | `ForLMLExplore/EValues/ConstraintNull/CountableMixture.lean` |
 | R14 | The functions of mean zero under every member of an equality-constraint null are the combinations of the constraints | staged | S4 | todo | `ForLMLExplore/EValues/MeanNull/MeanZero.lean` |
-| R15 | A null that charges every point and has no minimal complete class of e-variables | staged | S5 | todo | `ForLMLExplore/EValues/Examples/NoMinimalCompleteClass.lean` |
-| R16 | Majorising and optimal e-classes of finite e-variables, the testing game, finite and countable spaces (§§2–3) | paper | | todo | `Cle2024/Defs.lean`, `Cle2024/Proposition1.lean`, `Cle2024/Lemma1.lean`, `Cle2024/Corollary1.lean`, `Cle2024/Lemma2.lean`, `Cle2024/Lemma3.lean`, `Cle2024/Proposition2.lean` |
+| R15 | A null that charges every point and has no minimal complete class of e-variables | staged | S5 | proved | `ForLMLExplore/EValues/Examples/NoMinimalCompleteClass.lean` |
+| R16 | Majorising and optimal e-classes of finite e-variables, the testing game, finite and countable spaces (§§2–3) | paper | | proved | `Cle2024/Defs.lean`, `Cle2024/Proposition1.lean`, `Cle2024/Lemma1.lean`, `Cle2024/Corollary1.lean`, `Cle2024/Lemma2.lean`, `Cle2024/Lemma3.lean`, `Cle2024/Proposition2.lean` |
 | R17 | Proper and minimal constraints, and the dual e-class (§§4–5) | paper | | todo | `Cle2024/Lemma4.lean`, `Cle2024/Lemma5.lean`, `Cle2024/Lemma6.lean`, `Cle2024/Lemma7.lean`, `Cle2024/Lemma8.lean`, `Cle2024/Lemma9.lean`, `Cle2024/Lemma14.lean`, `Cle2024/Lemma15.lean` |
 | R18 | Finite spaces, compatible and matching sets, and the span of a constraint (§§6–7) | paper | | todo | `Cle2024/Lemma10.lean`, `Cle2024/Proposition4.lean`, `Cle2024/Lemma11.lean`, `Cle2024/Lemma12.lean`, `Cle2024/Lemma13.lean`, `Cle2024/Proposition3.lean` |
 | R19 | Compact parameter sets and optimality of the dual e-class (§8) | paper | | todo | `Cle2024/Lemma16.lean`, `Cle2024/Corollary2.lean`, `Cle2024/Lemma17.lean`, `Cle2024/Proposition5.lean`, `Cle2024/Theorem1.lean` |
@@ -68,6 +68,9 @@ Paper: RemyDegenne/Clerico2024Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps 
 - R15: the null of Proposition 2, the laws with mass at least `1 / 2` at `0` and the uniform law, has
   the same e-variables as the null of S5. EValues 1.4 cites the null of S5 for another purpose, that
   some hypotheses of its finitary complete classes cannot be dropped, so the item is not a target.
+  Proved for any probability measure that charges no point in place of the uniform law, and for the
+  larger nulls with the same e-variables, which include that of Proposition 2. Its blueprint
+  environments are in `examples.tex`, not `library.tex`.
 - R11, R12, R13, R14, R15: the blueprint has no environment for them yet. The round that proves one
   adds it to `library.tex`, and updates the `\uses` and the proofs of the results that it shortens.
 

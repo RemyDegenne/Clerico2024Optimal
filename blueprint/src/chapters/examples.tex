@@ -1,0 +1,52 @@
+\chapter{A null without a minimal complete class}
+\label{chap:examples}
+
+Library-shaped form of Proposition~\ref{prp:no-optimal}, for area A. Let $\mathcal X$ be a measurable space, $x_0 \in \mathcal X$ and $\mu$ a measure on $\mathcal X$.
+
+\begin{definition}
+\label{def:half-dirac}
+\lean{ProbabilityTheory.halfDiracNull}
+\leanok
+$\mathcal H_0(x_0, \mu)$ is the null made of $\mu$ and of the laws $(\delta_{x_0} + \delta_x)/2$, $x \in \mathcal X$. It charges every point.
+\end{definition}
+
+\begin{lemma}
+\label{lem:half-dirac-evar}
+\lean{ProbabilityTheory.isEVar_halfDiracNull_iff, ProbabilityTheory.lintegral_le_one_of_add_le_two, ProbabilityTheory.isEVar_iff_of_halfDiracNull_subset}
+\leanok
+\uses{def:half-dirac}
+The e-variables of $\mathcal H_0(x_0, \mu)$ are the measurable $E \ge 0$ with $E(x_0) + E(x) \le 2$ for every $x$ and $\int E \, d\mu \le 1$. A null that contains $\mathcal H_0(x_0, \mu)$, and whose members other than $\mu$ have mass at most $1$ and give mass at least $1/2$ to $x_0$, has the same e-variables.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The integral of $E$ under $(\delta_{x_0} + \delta_x)/2$ is $(E(x_0) + E(x))/2$. For the second claim, $a = E(x_0) \le 1$ and $E \le 2 - a$, so on the set $A = \{E \le a\}$, which contains $x_0$, $E + 2(1-a) \indic_A \le 2 - a$ everywhere. Integrating under $P$ with $P(A) \ge 1/2$ gives $\int E \, dP + (1 - a) \le 2 - a$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:half-dirac-admissible}
+\lean{ProbabilityTheory.isAdmissibleEVar_halfDiracNull_iff, ProbabilityTheory.not_exists_isAdmissibleEVar_eventuallyLE_halfDiracNull}
+\leanok
+\uses{def:half-dirac}
+Let the singletons be measurable and $\mu$ be a probability measure that charges no point. The constant $1$ is the only admissible e-variable of $\mathcal H_0(x_0, \mu)$, so that no admissible e-variable dominates a function with a value above $1$ \cite[Example 6.4]{LRR26}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:half-dirac-evar}
+\leanok
+For $y \ne x_0$, $(\delta_{x_0} + \delta_y)/2$ is the only member that charges $y$, so an admissible $E$ has mean $1$ under it: $E(x_0) + E(y) = 2$. Integrating under $\mu$ gives $2 \le E(x_0) + 1$, hence $E(x_0) = 1$ and $E = 1$. Conversely, the constant $1$ has mean $1$ under every member.
+\end{proof}
+
+\begin{proposition}
+\label{prp:no-minimal-class}
+\lean{ProbabilityTheory.not_exists_isMinimalCompleteClass_halfDiracNull, ProbabilityTheory.not_exists_isMinimalCompleteClass_of_halfDiracNull_subset}
+\leanok
+\uses{def:half-dirac}
+Under the assumptions of Lemma~\ref{lem:half-dirac-admissible}, the e-variables of $\mathcal H_0(x_0, \mu)$, and of the larger nulls of Lemma~\ref{lem:half-dirac-evar}, have no minimal complete class \cite[Example 6.4]{LRR26}.
+\end{proposition}
+
+\begin{proof}
+\uses{lem:half-dirac-evar, lem:half-dirac-admissible}
+\leanok
+For $y \ne x_0$, the function $2 \cdot \indic_{\{y\}}$ is an e-variable with a value above $1$. A minimal complete class exists only when every e-variable is dominated by an admissible one \cite[Lemma 6.2]{LRR26}.
+\end{proof}

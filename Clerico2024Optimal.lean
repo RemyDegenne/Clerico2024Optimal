@@ -28,3 +28,4 @@ public import Clerico2024Optimal.Cle2024.Proposition4
 public import Clerico2024Optimal.Cle2024.Proposition5
 public import Clerico2024Optimal.Cle2024.Proposition6
 public import Clerico2024Optimal.Cle2024.Theorem1
+public import Clerico2024Optimal.ForLMLExplore.EValues.Examples.NoMinimalCompleteClass

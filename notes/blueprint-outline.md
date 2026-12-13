@@ -68,6 +68,11 @@ Written 2026-12-13, on LMLExplore `fa6a0a4`.
 - **A.** Lemma 1 from LMLExplore's [LRR26, Lemma 6.2] for the filter `⊤`; Lemma 2 by compactness of
   the e-variables in `[0, ∞)^𝓧`; Lemma 3 by a transfinite (or Zorn) construction with rational
   witnesses; Proposition 2 as in Appendix A; Proposition 1 by Ville's inequality for the wealth.
+  As proved: Lemma 3 from LMLExplore's minimal complete class of a dominated null [LRR26,
+  Theorem 6.3], the counting measure dominating any hypothesis on a countable space, and Lemma 2 from
+  Lemma 3; Proposition 2 from a library-shaped null whose only admissible e-variable is `1`. When
+  every point is charged, `exists_isOptimalEClass_iff` (`Cle2024/Lemma1.lean`) passes between the
+  optimal e-class and the minimal complete class for the quasi-sure order.
 - **B.** Finitely supported members from Carathéodory in the convex hull of `Φ(𝓧)` (Lemma 5);
   faces of the convex hull for the converse of Lemma 4; linear algebra for Lemmas 6, 7.
 - **C, D, E.** The paper's route: finite spaces through the vertices of the polytope `H`; matching

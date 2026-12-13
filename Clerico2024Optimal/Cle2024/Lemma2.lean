@@ -7,11 +7,13 @@ module
 
 public import Clerico2024Optimal.Cle2024.Defs
 
+import Clerico2024Optimal.Cle2024.Lemma3
+
 /-!
 # Lemma 2: finite sample spaces
 
 On a finite sample space whose points are all charged by members of `H`, the optimal e-class exists
-[Cle24, Lemma 2].
+[Cle24, Lemma 2]. This is a case of `lemma_3`, the same result on a countable sample space.
 
 ## References
 
@@ -31,6 +33,6 @@ variable {𝓧 : Type*} [Finite 𝓧] [MeasurableSpace 𝓧] [MeasurableSingleto
 /-- **The optimal e-class exists on a finite sample space** [Cle24, Lemma 2]. -/
 theorem lemma_2 {H : Set (Measure 𝓧)} (hH : ∀ x, 0 < ⨆ P ∈ H, P {x}) :
     ∃ 𝒞, IsOptimalEClass H 𝒞 := by
-  sorry
+  exact lemma_3 hH
 
 end Clerico2024Optimal
